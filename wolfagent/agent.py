@@ -101,11 +101,14 @@ class WerewolfAgent:
                 self.say(f"[wolf] {kind}: FALLBACK to belief policy ({detail})")
 
         self._count(source, usd)
+        reason = policy.public_reason(kind, view, chosen.seat, summary)  # our own public output only
         self.log.write(
             game=context.session_id, seat=view.me, role=view.role, day=view.day, kind=kind, source=source,
             tier=tier, usd=round(usd, 5), seconds=round(seconds, 2), chosen=chosen.action_id, detail=detail,
+            reason=reason, alive=list(view.alive), checks={str(s): w for s, w in view.checks.items()} or None,
+            **self._facts(view, votes=True),
         )
-        return WithReasoning(by_id[chosen.action_id], policy.public_reason(kind, view, chosen.seat, summary))
+        return WithReasoning(by_id[chosen.action_id], reason)
 
     def choose_message(self, state: GameState, context: DecisionContext):
         self._require_allowed(context)
@@ -143,13 +146,33 @@ class WerewolfAgent:
         decision = self._build_message(view, data)
         self.log.write(game=context.session_id, seat=view.me, role=view.role, day=view.day, kind="message",
                        source="llm", tier=tier, usd=round(usd, 5), seconds=round(seconds, 2),
-                       chosen="send" if decision is not TERMINATE_MESSAGING else "end")
+                       chosen="send" if decision is not TERMINATE_MESSAGING else "end",
+                       text=getattr(decision, "content", None), to=getattr(decision, "recipients", None) or None,
+                       **self._facts(view))
         if decision is TERMINATE_MESSAGING:
             window.ended = True
             return TERMINATE_MESSAGING
         window.sent += 1
         window.whispered = window.whispered or bool(decision.recipients)
         return decision
+
+    @staticmethod
+    def _facts(view: WolfView, votes: bool = False) -> dict[str, object]:
+        """Public game facts for the decision log: who has died (and as what), and the last day's vote.
+
+        These come from the server's own state, so the log can explain a result afterwards without
+        the platform replay. Opponent chat is never included.
+        """
+        facts: dict[str, object] = {
+            "dead": [f"{d.seat}:{d.role}:{d.cause}@{d.day}" for d in view.dead] or None,
+        }
+        if votes and view.history:
+            last = view.history[-1]
+            facts["last_vote"] = {
+                "day": last.day, "eliminated": last.eliminated,
+                "votes": {str(v): t for v, t in sorted(last.votes.items())},
+            }
+        return facts
 
     def _max_messages(self, view: WolfView) -> int:
         return WOLF_MAX_MESSAGES if view.role == "wolf" else MAX_MESSAGES_PER_WINDOW
@@ -165,7 +188,8 @@ class WerewolfAgent:
         window.sent += 1
         self._count("fallback", 0.0)
         self.log.write(game=context.session_id, seat=view.me, role=view.role, day=view.day, kind="message",
-                       source="fallback", detail=why, chosen="send")
+                       source="fallback", detail=why, chosen="send", text=policy.clean_message(text),
+                       to=None if recipient is None else [recipient], **self._facts(view))
         return SendMessage(policy.clean_message(text), None if recipient is None else [recipient])
 
     # -- model calls ------------------------------------------------------------------

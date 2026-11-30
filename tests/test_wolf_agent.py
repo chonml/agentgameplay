@@ -207,3 +207,41 @@ def test_wolves_get_a_third_message_so_the_whisper_costs_no_public_line():
     first = wolf.llm.requests[0].user
     assert "PRIVATE message now" in first  # the whisper instruction is only given until it has been sent
     assert "PRIVATE message now" not in wolf.llm.requests[1].user
+
+
+def test_the_decision_log_records_our_own_public_output_and_never_opponent_chat(tmp_path):
+    import json
+
+    from wolfagent.telemetry import DecisionLog
+
+    path = tmp_path / "d.jsonl"
+    a = WerewolfAgent(llm=FakeLLM({"reasoning_summary": "Player3 abstained.", "action_id": "3"},
+                                  {"decision": "send", "message": "I suspect Player3.", "recipient": None}),
+                      config=CONFIG, log=DecisionLog(path), say=lambda _m: None)
+    secret_chat = "UNIQUE-OPPONENT-LINE"
+    a.choose_action(state(me=2, messages=[(0, 5, secret_chat)], actions=vote_actions(2)), ctx())
+    a.choose_message(msg_state(me=2), ctx())
+    vote, message = [json.loads(line) for line in path.read_text().splitlines()]
+    assert vote["reason"] == "Player3 abstained." and vote["alive"] == list(range(7))
+    assert message["text"] == "I suspect Player3." and message["chosen"] == "send"
+    assert secret_chat not in path.read_text()
+
+
+def test_the_decision_log_records_deaths_and_the_last_vote_so_a_game_can_be_explained(tmp_path):
+    import json
+
+    from wolfagent.telemetry import DecisionLog
+
+    path = tmp_path / "d.jsonl"
+    a = WerewolfAgent(llm=FakeLLM({"reasoning_summary": "Player3 abstained.", "action_id": "3"},
+                                  {"decision": "send", "message": "Noted.", "recipient": None}),
+                      config=CONFIG, log=DecisionLog(path), say=lambda _m: None)
+    dead = [(1, 0, "villager", "night_kill"), (2, 4, "wolf", "vote")]
+    history = [(1, {1: 4, 2: 4, 3: 0, 5: 4}, 4)]
+    a.choose_action(state(me=2, day=3, alive=[1, 2, 3, 5, 6], dead=dead, history=history,
+                          actions=vote_actions(2, alive=[1, 2, 3, 5, 6])), ctx())
+    a.choose_message(msg_state(me=2), ctx())
+    vote, message = [json.loads(line) for line in path.read_text().splitlines()]
+    assert vote["dead"] == ["0:villager:night_kill@1", "4:wolf:vote@2"]
+    assert vote["last_vote"] == {"day": 1, "eliminated": 4, "votes": {"1": 4, "2": 4, "3": 0, "5": 4}}
+    assert "last_vote" not in message and message["dead"] is None  # messages carry deaths only, and none here

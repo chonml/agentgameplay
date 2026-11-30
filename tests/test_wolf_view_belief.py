@@ -111,3 +111,15 @@ def test_accusations_today_count_distinct_accusers():
     view = parse_view(raw_state(me=2, role="villager", day=2))
     claims = extract_claims(0, "I suspect Player5", 2) + extract_claims(0, "vote Player5", 2) + extract_claims(1, "suspect Player5", 2)
     assert compute_belief(view, claims).accusations_today == {5: 2}
+
+
+@pytest.mark.parametrize("text", ["I saw Player1 is a villager", "I found Player3: wolf", "I know Player4 is a villager"])
+def test_loose_check_statements_are_read_as_checks(text):
+    claims = extract_claims(0, text, 1)
+    assert [c.kind for c in claims] == ["check"] and claims[0].target is not None
+
+
+def test_a_check_statement_makes_the_speaker_a_seer_claimant_even_without_the_word_seer():
+    view = parse_view(raw_state(me=2, role="villager", day=1))
+    belief = compute_belief(view, extract_claims(0, "I saw Player1 is a villager", 1))
+    assert belief.seer_claimants == (0,)

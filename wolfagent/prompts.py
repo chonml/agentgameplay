@@ -33,6 +33,7 @@ ROLE_GUIDES = {
     "villager": """You are a VILLAGER with no private information.
 - Always cast a real vote by day; never abstain unless nothing else is legal. A wrong elimination teaches the table something; a skipped day helps the wolves.
 - Vote for the highest-suspicion player in "belief" unless the record gives a better reason. Players who voted for someone later revealed innocent, abstained, or push a contradicted claim deserve suspicion.
+- A player who states a specific result ("I saw/checked Player X is a villager/wolf") is probably the seer speaking loosely. Treat it as a seer claim, not as an unsupported or fake statement. Voting out the real seer on day 1 is the most common way the village loses.
 - Seer claims: one claimant is plausible; two or more means at most one is real. Weigh each claimant's reported checks against the deaths and votes. A claimant whose check is contradicted by a revealed role is a wolf.
 - Day 1 has no evidence: do not accuse someone only for being quiet. Ask for claims, state your reasoning, and vote with the best-supported suspect.""",
     "seer": """You are the SEER. Your private check results are in "you.checks" and are always true.

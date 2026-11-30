@@ -19,7 +19,7 @@ SEER_CLAIM_RE = re.compile(
 )
 # "I checked Player3: wolf", "investigated Player 3 - he is a villager", "Player3 is a wolf (I checked)"
 CHECK_RE = re.compile(
-    rf"(?:checked|investigated|investigate|check(?:ing)?|scanned|looked at)\s+{_P}\D{{0,25}}?\b(wolf|werewolf|villager|innocent|town|clean)\b",
+    rf"(?:checked|investigated|investigate|check(?:ing)?|scanned|looked at|saw|found|learned|confirmed|know)\s+{_P}\D{{0,25}}?\b(wolf|werewolf|villager|innocent|town|clean)\b",
     re.IGNORECASE,
 )
 IS_RE = re.compile(rf"{_P}\s+(?:is|=)\s+(?:a\s+|the\s+)?(wolf|werewolf|villager|innocent|town|clean)\b", re.IGNORECASE)
@@ -46,16 +46,23 @@ def extract_claims(speaker: int, text: str, day: int) -> list[Claim]:
     if claims_seer:
         found.append(Claim(day, speaker, "seer_claim"))
     seen: set[tuple[int, bool]] = set()
-    for regex in (CHECK_RE, IS_RE):
-        for seat, verdict in regex.findall(text):
-            # A bare "Player3 is a wolf" is an accusation unless the speaker also claims seer.
-            if regex is IS_RE and not claims_seer:
-                found.append(Claim(day, speaker, "accuse", int(seat), None) if verdict.lower() in _WOLF_WORDS else Claim(day, speaker, "defend", int(seat), None))
-                continue
-            key = (int(seat), verdict.lower() in _WOLF_WORDS)
-            if key not in seen:
-                seen.add(key)
-                found.append(Claim(day, speaker, "check", key[0], key[1]))
+    for seat, verdict in CHECK_RE.findall(text):  # explicit check statements
+        key = (int(seat), verdict.lower() in _WOLF_WORDS)
+        if key not in seen:
+            seen.add(key)
+            found.append(Claim(day, speaker, "check", key[0], key[1]))
+    checked = {seat for seat, _ in seen}
+    for seat, verdict in IS_RE.findall(text):  # "Player3 is a wolf": a check if the speaker claims seer, else an opinion
+        seat, is_wolf = int(seat), verdict.lower() in _WOLF_WORDS
+        if seat in checked:
+            continue
+        if claims_seer:
+            seen.add((seat, is_wolf))
+            found.append(Claim(day, speaker, "check", seat, is_wolf))
+        elif is_wolf:
+            found.append(Claim(day, speaker, "accuse", seat, None))
+        else:
+            found.append(Claim(day, speaker, "defend", seat, None))
     for seat in ACCUSE_RE.findall(text):
         found.append(Claim(day, speaker, "accuse", int(seat), None))
     return found
