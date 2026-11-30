@@ -53,13 +53,21 @@ def decision_kind(candidates: list[Candidate]) -> str:
     return UNKNOWN
 
 
-def filter_candidates(kind: str, view: WolfView, candidates: list[Candidate]) -> list[Candidate]:
-    """Apply guardrails; never returns an empty list for a non-empty input."""
+def filter_candidates(
+    kind: str, view: WolfView, candidates: list[Candidate], protected_seer: int | None = None
+) -> list[Candidate]:
+    """Apply guardrails; never returns an empty list for a non-empty input.
+
+    ``protected_seer`` is a lone, uncontradicted seer claimant a villager must not vote out: voting the
+    real seer out on day 1 was the commonest way our village games were lost.
+    """
     allowed = list(candidates)
     if kind == DAY_VOTE:
         allowed = _keep(allowed, lambda c: c.seat is not None)  # never abstain when anyone can be voted for
         if view.role == "wolf":
             allowed = _keep(allowed, lambda c: c.seat not in view.allies)
+        elif protected_seer is not None:
+            allowed = _keep(allowed, lambda c: c.seat != protected_seer)
     elif kind == NIGHT_KILL:
         allowed = _keep(allowed, lambda c: c.seat not in view.allies)
     elif kind == NIGHT_SEER:

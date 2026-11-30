@@ -43,6 +43,7 @@ class Belief:
     p_wolf: dict[int, float] = field(default_factory=dict)  # alive seats other than me
     p_seer: dict[int, float] = field(default_factory=dict)  # wolves only: who might be the seer
     seer_claimants: tuple[int, ...] = ()
+    protected_seer: int | None = None  # villagers only: a lone, uncontradicted seer claimant who must not be voted out
     accusations_today: dict[int, int] = field(default_factory=dict)  # target -> distinct accusers
     notes: list[str] = field(default_factory=list)
 
@@ -159,6 +160,12 @@ def compute_belief(view: WolfView, claims: list[Claim]) -> Belief:
         belief.p_wolf[s] = 0.0
     if len(seer_claimants) >= 2:
         belief.notes.append(f"Seers claimed by {seer_claimants}: at most one is real, the others are wolves.")
+    elif view.role == "villager" and len(alive_claimants) == 1 and len(seer_claimants) == 1:
+        lone = alive_claimants[0]
+        calls_me_wolf = any(c.speaker == lone and c.kind == "check" and c.target == me and c.is_wolf for c in claims)
+        if not liar(lone) and not calls_me_wolf:
+            belief.protected_seer = lone
+            belief.notes.append(f"Player {lone} is the only seer claimant and nothing contradicts them: do not vote them out.")
     return belief
 
 

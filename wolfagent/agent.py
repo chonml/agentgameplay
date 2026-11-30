@@ -74,8 +74,8 @@ class WerewolfAgent:
         self._ingest(state, view)
         candidates = policy.candidates_from(state.legal_actions)
         kind = policy.decision_kind(candidates)
-        allowed = policy.filter_candidates(kind, view, candidates)
         belief = compute_belief(view, self._claims)
+        allowed = policy.filter_candidates(kind, view, candidates, belief.protected_seer)
         by_id = {a.action_id: a for a in state.legal_actions}
 
         chosen: policy.Candidate | None = None

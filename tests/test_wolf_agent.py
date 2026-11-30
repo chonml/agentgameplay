@@ -245,3 +245,37 @@ def test_the_decision_log_records_deaths_and_the_last_vote_so_a_game_can_be_expl
     assert vote["dead"] == ["0:villager:night_kill@1", "4:wolf:vote@2"]
     assert vote["last_vote"] == {"day": 1, "eliminated": 4, "votes": {"1": 4, "2": 4, "3": 0, "5": 4}}
     assert "last_vote" not in message and message["dead"] is None  # messages carry deaths only, and none here
+
+
+def _seer_claim_state(role="villager", me=2, claim="I am the seer. I checked Player1: villager.", **kw):
+    return state(me=me, role=role, messages=[(0, 3, claim)], actions=vote_actions(me, abstain=False), **kw)
+
+
+def test_a_villager_never_votes_out_the_only_seer_claimant_even_if_the_model_asks_to():
+    a = agent({"reasoning_summary": "Late vague claim.", "action_id": "3"})
+    decision = a.choose_action(_seer_claim_state(), ctx())
+    assert moved(decision) != "3"  # the model's pick is outside the allowed options, so the fallback plays
+    assert a.stats["fallback"] == 1
+    assert 3 not in [c.seat for c in policy.filter_candidates(
+        policy.DAY_VOTE, parse_view(_seer_claim_state().raw), policy.candidates_from(_seer_claim_state().legal_actions),
+        protected_seer=3)]
+
+
+@pytest.mark.parametrize("claim, protected", [
+    ("I am the seer. I checked Player1: villager.", 3),
+    ("I am the seer. I checked Player2: wolf.", None),  # they call me a wolf and I know I am not
+])
+def test_the_lone_claimant_is_protected_unless_they_accuse_me(claim, protected):
+    view = parse_view(_seer_claim_state(claim=claim).raw)
+    from wolfagent.claims import extract_claims
+    assert compute_belief(view, extract_claims(3, claim, 1)).protected_seer == protected
+
+
+def test_the_guard_does_not_apply_to_two_claimants_wolves_or_a_seer():
+    from wolfagent.claims import extract_claims
+    two = extract_claims(3, "I am the seer.", 1) + extract_claims(4, "I am the seer.", 1)
+    villager = parse_view(raw_state(me=2, role="villager"))
+    assert compute_belief(villager, two).protected_seer is None
+    one = extract_claims(3, "I am the seer.", 1)
+    assert compute_belief(parse_view(raw_state(me=2, role="seer")), one).protected_seer is None
+    assert compute_belief(parse_view(raw_state(me=2, role="wolf", allies=(4,))), one).protected_seer is None
