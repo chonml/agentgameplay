@@ -75,7 +75,8 @@ def _normalize(logits: dict[int, float], target_sum: float) -> dict[int, float]:
 def compute_belief(view: WolfView, claims: list[Claim]) -> Belief:
     belief = Belief()
     me, others = view.me, list(view.others_alive)
-    seer_claimants = sorted({c.speaker for c in claims if c.kind == "seer_claim" and c.speaker != me})
+    # A player who states a specific check result is a seer claimant even without the word "seer".
+    seer_claimants = sorted({c.speaker for c in claims if c.kind in {"seer_claim", "check"} and c.speaker != me})
     belief.seer_claimants = tuple(seer_claimants)
     belief.accusations_today = _accusations(view, claims)
 

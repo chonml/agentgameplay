@@ -42,7 +42,7 @@ hard cap. `MAX_SPEND_USD=20` is the soft cap enforced by the local ledger (`.spe
 ## Commands
 
 ```bash
-.venv/bin/python -m pytest -q                         # 875 offline tests, no network, no key
+.venv/bin/python -m pytest -q                         # 884 offline tests, no network, no key
 .venv/bin/python -m wolfagent.sim --games 300         # offline simulator, model off, $0
 .venv/bin/python -m wolfagent.sim --games 3 --claude --yes-spend   # REAL Claude calls: the cost probe
 .venv/bin/python -m agent --check-tournament          # key accepted, platform reachable, agent builds ($0)
@@ -60,16 +60,22 @@ hard cap. `MAX_SPEND_USD=20` is the soft cap enforced by the local ledger (`.spe
 
 ## What is and is not verified
 
-- Offline (878 tests): rules engine, parsing, belief tracker, guardrails, ledger and governor (including
+- Offline (884 tests): rules engine, parsing, belief tracker, guardrails, ledger and governor (including
   several worker processes writing at once), the Claude client with a fake SDK, and the starter's suite.
 - Live Claude, in the simulator (about $3.30 spent): the request shape works, prompt caching hits, and
   every decision came from the model with no fallbacks and no invalid actions. A bad API key falls back
   cleanly without leaking the key. Prompt-injection attempts in chat were refused. Self-play transcripts
   showed no wolf role leaks. Cost is about $0.04 per game against scripted opponents and about $0.30 for a
   seven-agent self-play game.
-- Live platform: `--check-tournament` only (key, control plane, agent construction).
-- **Not yet verified:** a real platform game. The state parser is written from the published docs, so the
-  first Testing game is the real test of it. Read `.logs/decisions.jsonl` afterwards.
+- Live platform (Testing games): the state parser and role detection work on real payloads, and 335
+  real decisions have all come from the model with no fallbacks. Single-seat games against "Reference Easy"
+  bots: 1 win, 4 losses (3 villager, 1 seer, all losses within what villagers usually score at 7 players).
+  Self-play (all 7 seats ours): village won 4 of 5. The platform sometimes times out on lease and assignment
+  calls; the runtime retries and no game was lost to it. Games started while a self-play game was running were
+  twice cancelled by the platform (reason not reported), so start them one at a time.
+- **Not yet verified:** a wolf seat in a single-seat game, and whether the loose-seer-claim fix helps
+  in a live game. Every decision log line carries the dead players, their roles and the last day's vote
+  (`dead`, `last_vote`), so a lost game can be explained from `.logs/decisions.jsonl` alone.
 - The simulator's opponents are simple scripts, so its win rates test plumbing and regressions, not
   strength against other students' LLM agents.
 
