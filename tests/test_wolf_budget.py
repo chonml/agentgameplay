@@ -4,21 +4,25 @@ from types import SimpleNamespace
 
 import pytest
 
-from wolfagent.config import load_config
-from wolfagent.ledger import Governor, Ledger, price_usd
-from wolfagent.llm import AskRequest, ClaudeClient, LLMUnavailable
+from gamecore.config import load_config
+from gamecore.ledger import Governor, Ledger, price_usd
+from gamecore.llm import AskRequest, ClaudeClient, LLMUnavailable
 
 
-def test_config_defaults_are_werewolf_only_and_twenty_dollars():
+def test_config_defaults_are_werewolf_and_vgc_draft_with_a_45_dollar_soft_cap():
     config = load_config({})
-    assert config.allowed_games == {"werewolf"} and config.max_spend_usd == 20.0 and config.llm_enabled
+    assert config.allowed_games == {"werewolf", "pokemon_vgc_doubles_draft"} and config.max_spend_usd == 45.0
+    assert config.llm_enabled and config.planning and config.planner_tier == "strong" and config.executor_tier == "fast"
     assert config.models["fast"] == "claude-haiku-5-5" and config.models["strong"] == "claude-opus-5-5"
+    assert config.per_game_cap("werewolf") == 0.40 and config.per_game_cap("pokemon_vgc_doubles_draft") == 0.60
 
 
 def test_config_reads_overrides_and_rejects_bad_values():
     config = load_config({"ALLOWED_GAMES": "Werewolf, pokemon_vgc_doubles_draft", "MAX_SPEND_USD": "5", "WOLF_LLM": "0"})
     assert config.allowed_games == {"werewolf", "pokemon_vgc_doubles_draft"} and config.max_spend_usd == 5 and not config.llm_enabled
-    for bad in ({"MAX_SPEND_USD": "abc"}, {"MAX_SPEND_USD": "-1"}, {"WOLF_FORCE_TIER": "huge"}):
+    assert not load_config({"PLANNING": "off"}).planning and load_config({"PLANNER_TIER": "Main"}).planner_tier == "main"
+    for bad in ({"MAX_SPEND_USD": "abc"}, {"MAX_SPEND_USD": "-1"}, {"WOLF_FORCE_TIER": "huge"},
+                {"PLANNER_TIER": "fast"}, {"POKEMON_PER_GAME_USD": "-2"}, {"EXECUTOR_TIER": "huge"}):
         with pytest.raises(ValueError):
             load_config(bad)
 
@@ -110,6 +114,7 @@ def test_client_sends_a_cached_prefix_schema_and_records_spend(tmp_path):
     assert call["system"][0].get("cache_control") is None and call["system"][-1]["cache_control"] == {"type": "ephemeral"}
     assert call["output_config"] == {"effort": "medium", "format": {"type": "json_schema", "schema": {"type": "object"}}}
     assert "thinking" not in call and "temperature" not in call and "tool_choice" not in call
+    assert sdk.options == {"timeout": 40.0, "max_retries": 1}
     assert ledger.total_usd() == pytest.approx(result.usd) and result.usd == pytest.approx(1000 * 2e-6 + 200 * 10e-6)
 
 
@@ -166,3 +171,13 @@ def test_the_ledger_is_safe_when_several_worker_processes_write_at_once(tmp_path
     assert all(p.exitcode == 0 for p in procs)
     summary = Ledger(path).summary()
     assert summary["calls"] == 100 and summary["usd"] == pytest.approx(100 * 1000 * 0.10 / 1_000_000)
+
+
+def test_the_plan_block_gets_its_own_cache_breakpoint_and_no_retry_when_asked(tmp_path):
+    sdk = FakeSDK()
+    client, _ = _client(tmp_path, sdk)
+    client.ask(_request(plan="PLAN: vote Player3", max_retries=0, timeout=7.0))
+    system = sdk.calls[0]["system"]
+    assert [b["text"] for b in system] == ["rules", "role", "PLAN: vote Player3"]
+    assert system[1]["cache_control"] == system[2]["cache_control"] == {"type": "ephemeral"}
+    assert sdk.options == {"timeout": 7.0, "max_retries": 0}

@@ -65,9 +65,10 @@ OPPONENTS: dict[str, PlayerFactory] = {
 
 
 def run_games(*, games: int, seed: int, ours: PlayerFactory, opponent: str = "heuristic", n_players: int = 7,
-              self_play: bool = False) -> Report:
+              self_play: bool = False, on_result: Callable[[WerewolfSim, Result, int], None] | None = None) -> Report:
     """Our agent sits in a rotating seat; every other seat is a scripted opponent
-    (or, with ``self_play``, another copy of our agent)."""
+    (or, with ``self_play``, another copy of our agent). ``on_result(sim, result, our_seat)``
+    is called after each game."""
     report = Report()
     make_opponent = OPPONENTS[opponent]
     for g in range(games):
@@ -80,6 +81,8 @@ def run_games(*, games: int, seed: int, ours: PlayerFactory, opponent: str = "he
         sim = WerewolfSim(players, seed=seed * 100003 + g, game_id=f"sim-{seed}-{g}")
         result = sim.run()
         _record(report, result, sim.roles[our_seat], seat_is_ours=True)
+        if on_result is not None:
+            on_result(sim, result, our_seat)
     return report
 
 

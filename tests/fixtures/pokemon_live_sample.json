@@ -1,0 +1,2182 @@
+{
+ "draft_pick": {
+  "observation": {
+   "phase": "draft",
+   "draft_complete": false,
+   "battle_format": "gen9vgc2025regi",
+   "current_seat": "me",
+   "pick_number": 1,
+   "picks_remaining": 12,
+   "first_drafter": "me",
+   "available_card_ids": [
+    "vgc-great-tusk",
+    "vgc-rillaboom",
+    "vgc-ting-lu",
+    "vgc-archaludon",
+    "vgc-garchomp",
+    "vgc-chien-pao",
+    "vgc-tornadus",
+    "vgc-dondozo",
+    "vgc-sableye",
+    "vgc-iron-hands",
+    "vgc-arcanine",
+    "vgc-gyarados",
+    "vgc-landorus-therian",
+    "vgc-iron-valiant",
+    "vgc-sneasler",
+    "vgc-wo-chien",
+    "vgc-kingambit",
+    "vgc-iron-bundle"
+   ],
+   "available_cards": [
+    {
+     "card_id": "vgc-great-tusk",
+     "species": "Great Tusk",
+     "item": "Booster Energy",
+     "ability": "Protosynthesis",
+     "nature": "Jolly",
+     "level": 50,
+     "evs": {
+      "hp": 252,
+      "atk": 252,
+      "spe": 4
+     },
+     "ivs": {},
+     "moves": [
+      "Headlong Rush",
+      "Close Combat",
+      "Rock Slide",
+      "Protect"
+     ]
+    },
+    {
+     "card_id": "vgc-rillaboom",
+     "species": "Rillaboom",
+     "item": "Assault Vest",
+     "ability": "Grassy Surge",
+     "nature": "Adamant",
+     "level": 50,
+     "evs": {
+      "hp": 236,
+      "atk": 116,
+      "def": 4,
+      "spd": 4,
+      "spe": 148
+     },
+     "ivs": {},
+     "moves": [
+      "Fake Out",
+      "Wood Hammer",
+      "Grassy Glide",
+      "U-turn"
+     ]
+    },
+    {
+     "card_id": "vgc-ting-lu",
+     "species": "Ting-Lu",
+     "item": "Leftovers",
+     "ability": "Vessel of Ruin",
+     "nature": "Careful",
+     "level": 50,
+     "evs": {
+      "hp": 252,
+      "atk": 4,
+      "spd": 252
+     },
+     "ivs": {},
+     "moves": [
+      "Ruination",
+      "Spikes",
+      "Earthquake",
+      "Protect"
+     ]
+    },
+    {
+     "card_id": "vgc-archaludon",
+     "species": "Archaludon",
+     "item": "Leftovers",
+     "ability": "Stamina",
+     "nature": "Bold",
+     "level": 50,
+     "evs": {
+      "hp": 252,
+      "def": 252,
+      "spa": 4
+     },
+     "ivs": {},
+     "moves": [
+      "Body Press",
+      "Draco Meteor",
+      "Flash Cannon",
+      "Protect"
+     ]
+    },
+    {
+     "card_id": "vgc-garchomp",
+     "species": "Garchomp",
+     "item": "Focus Sash",
+     "ability": "Rough Skin",
+     "nature": "Jolly",
+     "level": 50,
+     "evs": {
+      "hp": 4,
+      "atk": 252,
+      "spe": 252
+     },
+     "ivs": {},
+     "moves": [
+      "Earthquake",
+      "Rock Slide",
+      "Iron Head",
+      "Protect"
+     ]
+    },
+    {
+     "card_id": "vgc-chien-pao",
+     "species": "Chien-Pao",
+     "item": "Focus Sash",
+     "ability": "Sword of Ruin",
+     "nature": "Jolly",
+     "level": 50,
+     "evs": {
+      "hp": 4,
+      "atk": 252,
+      "spe": 252
+     },
+     "ivs": {},
+     "moves": [
+      "Icicle Crash",
+      "Sacred Sword",
+      "Sucker Punch",
+      "Protect"
+     ]
+    },
+    {
+     "card_id": "vgc-tornadus",
+     "species": "Tornadus",
+     "item": "Mental Herb",
+     "ability": "Prankster",
+     "nature": "Timid",
+     "level": 50,
+     "evs": {
+      "hp": 252,
+      "spd": 4,
+      "spe": 252
+     },
+     "ivs": {},
+     "moves": [
+      "Bleakwind Storm",
+      "Taunt",
+      "Tailwind",
+      "Protect"
+     ]
+    },
+    {
+     "card_id": "vgc-dondozo",
+     "species": "Dondozo",
+     "item": "Leftovers",
+     "ability": "Unaware",
+     "nature": "Adamant",
+     "level": 50,
+     "evs": {
+      "hp": 252,
+      "atk": 252,
+      "spd": 4
+     },
+     "ivs": {},
+     "moves": [
+      "Wave Crash",
+      "Earthquake",
+      "Liquidation",
+      "Protect"
+     ]
+    },
+    {
+     "card_id": "vgc-sableye",
+     "species": "Sableye",
+     "item": "Mental Herb",
+     "ability": "Prankster",
+     "nature": "Careful",
+     "level": 50,
+     "evs": {
+      "hp": 252,
+      "atk": 4,
+      "spd": 252
+     },
+     "ivs": {},
+     "moves": [
+      "Foul Play",
+      "Fake Out",
+      "Will-O-Wisp",
+      "Taunt"
+     ]
+    },
+    {
+     "card_id": "vgc-iron-hands",
+     "species": "Iron Hands",
+     "item": "Assault Vest",
+     "ability": "Quark Drive",
+     "nature": "Adamant",
+     "level": 50,
+     "evs": {
+      "hp": 236,
+      "atk": 252,
+      "spe": 20
+     },
+     "ivs": {},
+     "moves": [
+      "Fake Out",
+      "Close Combat",
+      "Wild Charge",
+      "Drain Punch"
+     ]
+    },
+    {
+     "card_id": "vgc-arcanine",
+     "species": "Arcanine",
+     "item": "Safety Goggles",
+     "ability": "Intimidate",
+     "nature": "Adamant",
+     "level": 50,
+     "evs": {
+      "hp": 252,
+      "atk": 252,
+      "spe": 4
+     },
+     "ivs": {},
+     "moves": [
+      "Flare Blitz",
+      "Extreme Speed",
+      "Snarl",
+      "Protect"
+     ]
+    },
+    {
+     "card_id": "vgc-gyarados",
+     "species": "Gyarados",
+     "item": "Sitrus Berry",
+     "ability": "Intimidate",
+     "nature": "Adamant",
+     "level": 50,
+     "evs": {
+      "hp": 252,
+      "atk": 252,
+      "spe": 4
+     },
+     "ivs": {},
+     "moves": [
+      "Waterfall",
+      "Earthquake",
+      "Taunt",
+      "Protect"
+     ]
+    },
+    {
+     "card_id": "vgc-landorus-therian",
+     "species": "Landorus-Therian",
+     "item": "Choice Scarf",
+     "ability": "Intimidate",
+     "nature": "Jolly",
+     "level": 50,
+     "evs": {
+      "atk": 252,
+      "def": 4,
+      "spe": 252
+     },
+     "ivs": {},
+     "moves": [
+      "Earthquake",
+      "Rock Slide",
+      "U-turn",
+      "Protect"
+     ]
+    },
+    {
+     "card_id": "vgc-iron-valiant",
+     "species": "Iron Valiant",
+     "item": "Booster Energy",
+     "ability": "Quark Drive",
+     "nature": "Timid",
+     "level": 50,
+     "evs": {
+      "spa": 252,
+      "spd": 4,
+      "spe": 252
+     },
+     "ivs": {},
+     "moves": [
+      "Moonblast",
+      "Close Combat",
+      "Thunderbolt",
+      "Protect"
+     ]
+    },
+    {
+     "card_id": "vgc-sneasler",
+     "species": "Sneasler",
+     "item": "Aguav Berry",
+     "ability": "Unburden",
+     "nature": "Jolly",
+     "level": 50,
+     "evs": {
+      "hp": 4,
+      "atk": 252,
+      "spe": 252
+     },
+     "ivs": {},
+     "moves": [
+      "Fake Out",
+      "Close Combat",
+      "Dire Claw",
+      "Protect"
+     ]
+    },
+    {
+     "card_id": "vgc-wo-chien",
+     "species": "Wo-Chien",
+     "item": "Sitrus Berry",
+     "ability": "Tablets of Ruin",
+     "nature": "Careful",
+     "level": 50,
+     "evs": {
+      "hp": 252,
+      "spa": 4,
+      "spd": 252
+     },
+     "ivs": {},
+     "moves": [
+      "Leech Seed",
+      "Foul Play",
+      "Giga Drain",
+      "Protect"
+     ]
+    },
+    {
+     "card_id": "vgc-kingambit",
+     "species": "Kingambit",
+     "item": "Black Glasses",
+     "ability": "Supreme Overlord",
+     "nature": "Adamant",
+     "level": 50,
+     "evs": {
+      "hp": 252,
+      "atk": 252,
+      "spe": 4
+     },
+     "ivs": {},
+     "moves": [
+      "Sucker Punch",
+      "Iron Head",
+      "Kowtow Cleave",
+      "Protect"
+     ]
+    },
+    {
+     "card_id": "vgc-iron-bundle",
+     "species": "Iron Bundle",
+     "item": "Booster Energy",
+     "ability": "Quark Drive",
+     "nature": "Timid",
+     "level": 50,
+     "evs": {
+      "hp": 4,
+      "spa": 252,
+      "spe": 252
+     },
+     "ivs": {},
+     "moves": [
+      "Freeze-Dry",
+      "Hydro Pump",
+      "Encore",
+      "Protect"
+     ]
+    }
+   ],
+   "rosters": {
+    "me": [],
+    "them": []
+   },
+   "picks": [],
+   "unused_card_ids": [
+    "vgc-great-tusk",
+    "vgc-rillaboom",
+    "vgc-ting-lu",
+    "vgc-archaludon",
+    "vgc-garchomp",
+    "vgc-chien-pao",
+    "vgc-tornadus",
+    "vgc-dondozo",
+    "vgc-sableye",
+    "vgc-iron-hands",
+    "vgc-arcanine",
+    "vgc-gyarados",
+    "vgc-landorus-therian",
+    "vgc-iron-valiant",
+    "vgc-sneasler",
+    "vgc-wo-chien",
+    "vgc-kingambit",
+    "vgc-iron-bundle"
+   ],
+   "decision_timeout_seconds": 15.0,
+   "decision_deadline_at": "2026-12-01T21:29:22.754286+00:00",
+   "battle_starting": false
+  },
+  "action_input": {
+   "session_id": "sample-game",
+   "action": {
+    "type": "draft_pick",
+    "card_id": "vgc-great-tusk"
+   },
+   "action_id": "draft_pick:vgc-great-tusk",
+   "state_version": 0
+  }
+ },
+ "select_lineup": {
+  "observation": {
+   "phase": "team_preview",
+   "battle_format": "gen9vgc2025regi",
+   "waiting_for_action": true,
+   "your_roster": [
+    {
+     "species": "tornadus",
+     "name": "Tornadus",
+     "current_hp": 186,
+     "max_hp": 186,
+     "current_hp_fraction": 1.0,
+     "status": null,
+     "ability": "prankster",
+     "item": "mentalherb",
+     "types": [
+      "FLYING"
+     ],
+     "base_stats": {
+      "atk": 115,
+      "def": 70,
+      "hp": 79,
+      "spa": 125,
+      "spd": 80,
+      "spe": 111
+     },
+     "boosts": {
+      "accuracy": 0,
+      "atk": 0,
+      "def": 0,
+      "evasion": 0,
+      "spa": 0,
+      "spd": 0,
+      "spe": 0
+     },
+     "moves": [
+      "bleakwindstorm",
+      "taunt",
+      "tailwind",
+      "protect"
+     ],
+     "fainted": false,
+     "active": true,
+     "revealed": false,
+     "is_terastallized": false
+    },
+    {
+     "species": "landorustherian",
+     "name": "Landorus",
+     "current_hp": 164,
+     "max_hp": 164,
+     "current_hp_fraction": 1.0,
+     "status": null,
+     "ability": "intimidate",
+     "item": "choicescarf",
+     "types": [
+      "GROUND",
+      "FLYING"
+     ],
+     "base_stats": {
+      "atk": 145,
+      "def": 90,
+      "hp": 89,
+      "spa": 105,
+      "spd": 80,
+      "spe": 91
+     },
+     "boosts": {
+      "accuracy": 0,
+      "atk": 0,
+      "def": 0,
+      "evasion": 0,
+      "spa": 0,
+      "spd": 0,
+      "spe": 0
+     },
+     "moves": [
+      "earthquake",
+      "rockslide",
+      "uturn",
+      "protect"
+     ],
+     "fainted": false,
+     "active": true,
+     "revealed": false,
+     "is_terastallized": false
+    },
+    {
+     "species": "ironhands",
+     "name": "Iron Hands",
+     "current_hp": 259,
+     "max_hp": 259,
+     "current_hp_fraction": 1.0,
+     "status": null,
+     "ability": "quarkdrive",
+     "item": "assaultvest",
+     "types": [
+      "FIGHTING",
+      "ELECTRIC"
+     ],
+     "base_stats": {
+      "atk": 140,
+      "def": 108,
+      "hp": 154,
+      "spa": 50,
+      "spd": 68,
+      "spe": 50
+     },
+     "boosts": {
+      "accuracy": 0,
+      "atk": 0,
+      "def": 0,
+      "evasion": 0,
+      "spa": 0,
+      "spd": 0,
+      "spe": 0
+     },
+     "moves": [
+      "fakeout",
+      "closecombat",
+      "wildcharge",
+      "drainpunch"
+     ],
+     "fainted": false,
+     "active": false,
+     "revealed": false,
+     "is_terastallized": false
+    },
+    {
+     "species": "chienpao",
+     "name": "Chien-Pao",
+     "current_hp": 156,
+     "max_hp": 156,
+     "current_hp_fraction": 1.0,
+     "status": null,
+     "ability": "swordofruin",
+     "item": "focussash",
+     "types": [
+      "DARK",
+      "ICE"
+     ],
+     "base_stats": {
+      "atk": 120,
+      "def": 80,
+      "hp": 80,
+      "spa": 90,
+      "spd": 65,
+      "spe": 135
+     },
+     "boosts": {
+      "accuracy": 0,
+      "atk": 0,
+      "def": 0,
+      "evasion": 0,
+      "spa": 0,
+      "spd": 0,
+      "spe": 0
+     },
+     "moves": [
+      "iciclecrash",
+      "sacredsword",
+      "suckerpunch",
+      "protect"
+     ],
+     "fainted": false,
+     "active": false,
+     "revealed": false,
+     "is_terastallized": false
+    },
+    {
+     "species": "ironvaliant",
+     "name": "Iron Valiant",
+     "current_hp": 149,
+     "max_hp": 149,
+     "current_hp_fraction": 1.0,
+     "status": null,
+     "ability": "quarkdrive",
+     "item": "boosterenergy",
+     "types": [
+      "FAIRY",
+      "FIGHTING"
+     ],
+     "base_stats": {
+      "atk": 130,
+      "def": 90,
+      "hp": 74,
+      "spa": 120,
+      "spd": 60,
+      "spe": 116
+     },
+     "boosts": {
+      "accuracy": 0,
+      "atk": 0,
+      "def": 0,
+      "evasion": 0,
+      "spa": 0,
+      "spd": 0,
+      "spe": 0
+     },
+     "moves": [
+      "moonblast",
+      "closecombat",
+      "thunderbolt",
+      "protect"
+     ],
+     "fainted": false,
+     "active": false,
+     "revealed": false,
+     "is_terastallized": false
+    },
+    {
+     "species": "kingambit",
+     "name": "Kingambit",
+     "current_hp": 207,
+     "max_hp": 207,
+     "current_hp_fraction": 1.0,
+     "status": null,
+     "ability": "supremeoverlord",
+     "item": "blackglasses",
+     "types": [
+      "DARK",
+      "STEEL"
+     ],
+     "base_stats": {
+      "atk": 135,
+      "def": 120,
+      "hp": 100,
+      "spa": 60,
+      "spd": 85,
+      "spe": 50
+     },
+     "boosts": {
+      "accuracy": 0,
+      "atk": 0,
+      "def": 0,
+      "evasion": 0,
+      "spa": 0,
+      "spd": 0,
+      "spe": 0
+     },
+     "moves": [
+      "suckerpunch",
+      "ironhead",
+      "kowtowcleave",
+      "protect"
+     ],
+     "fainted": false,
+     "active": false,
+     "revealed": false,
+     "is_terastallized": false
+    }
+   ],
+   "opponent_roster": [
+    {
+     "species": "rillaboom",
+     "name": "Rillaboom",
+     "current_hp": 0,
+     "max_hp": 0,
+     "current_hp_fraction": 0,
+     "status": null,
+     "ability": null,
+     "item": "unknown_item",
+     "types": [
+      "GRASS"
+     ],
+     "base_stats": {
+      "atk": 125,
+      "def": 90,
+      "hp": 100,
+      "spa": 60,
+      "spd": 70,
+      "spe": 85
+     },
+     "boosts": {
+      "accuracy": 0,
+      "atk": 0,
+      "def": 0,
+      "evasion": 0,
+      "spa": 0,
+      "spd": 0,
+      "spe": 0
+     },
+     "moves": [],
+     "fainted": false,
+     "active": false,
+     "revealed": false,
+     "is_terastallized": false
+    },
+    {
+     "species": "arcanine",
+     "name": "Arcanine",
+     "current_hp": 0,
+     "max_hp": 0,
+     "current_hp_fraction": 0,
+     "status": null,
+     "ability": null,
+     "item": "unknown_item",
+     "types": [
+      "FIRE"
+     ],
+     "base_stats": {
+      "atk": 110,
+      "def": 80,
+      "hp": 90,
+      "spa": 100,
+      "spd": 80,
+      "spe": 95
+     },
+     "boosts": {
+      "accuracy": 0,
+      "atk": 0,
+      "def": 0,
+      "evasion": 0,
+      "spa": 0,
+      "spd": 0,
+      "spe": 0
+     },
+     "moves": [],
+     "fainted": false,
+     "active": false,
+     "revealed": false,
+     "is_terastallized": false
+    },
+    {
+     "species": "sneasler",
+     "name": "Sneasler",
+     "current_hp": 0,
+     "max_hp": 0,
+     "current_hp_fraction": 0,
+     "status": null,
+     "ability": null,
+     "item": "unknown_item",
+     "types": [
+      "FIGHTING",
+      "POISON"
+     ],
+     "base_stats": {
+      "atk": 130,
+      "def": 60,
+      "hp": 80,
+      "spa": 40,
+      "spd": 80,
+      "spe": 120
+     },
+     "boosts": {
+      "accuracy": 0,
+      "atk": 0,
+      "def": 0,
+      "evasion": 0,
+      "spa": 0,
+      "spd": 0,
+      "spe": 0
+     },
+     "moves": [],
+     "fainted": false,
+     "active": false,
+     "revealed": false,
+     "is_terastallized": false
+    },
+    {
+     "species": "greattusk",
+     "name": "Great Tusk",
+     "current_hp": 0,
+     "max_hp": 0,
+     "current_hp_fraction": 0,
+     "status": null,
+     "ability": "protosynthesis",
+     "item": "unknown_item",
+     "types": [
+      "GROUND",
+      "FIGHTING"
+     ],
+     "base_stats": {
+      "atk": 131,
+      "def": 131,
+      "hp": 115,
+      "spa": 53,
+      "spd": 53,
+      "spe": 87
+     },
+     "boosts": {
+      "accuracy": 0,
+      "atk": 0,
+      "def": 0,
+      "evasion": 0,
+      "spa": 0,
+      "spd": 0,
+      "spe": 0
+     },
+     "moves": [],
+     "fainted": false,
+     "active": false,
+     "revealed": false,
+     "is_terastallized": false
+    },
+    {
+     "species": "gyarados",
+     "name": "Gyarados",
+     "current_hp": 0,
+     "max_hp": 0,
+     "current_hp_fraction": 0,
+     "status": null,
+     "ability": null,
+     "item": "unknown_item",
+     "types": [
+      "WATER",
+      "FLYING"
+     ],
+     "base_stats": {
+      "atk": 125,
+      "def": 79,
+      "hp": 95,
+      "spa": 60,
+      "spd": 100,
+      "spe": 81
+     },
+     "boosts": {
+      "accuracy": 0,
+      "atk": 0,
+      "def": 0,
+      "evasion": 0,
+      "spa": 0,
+      "spd": 0,
+      "spe": 0
+     },
+     "moves": [],
+     "fainted": false,
+     "active": false,
+     "revealed": false,
+     "is_terastallized": false
+    },
+    {
+     "species": "archaludon",
+     "name": "Archaludon",
+     "current_hp": 0,
+     "max_hp": 0,
+     "current_hp_fraction": 0,
+     "status": null,
+     "ability": null,
+     "item": "unknown_item",
+     "types": [
+      "STEEL",
+      "DRAGON"
+     ],
+     "base_stats": {
+      "atk": 105,
+      "def": 130,
+      "hp": 90,
+      "spa": 125,
+      "spd": 65,
+      "spe": 85
+     },
+     "boosts": {
+      "accuracy": 0,
+      "atk": 0,
+      "def": 0,
+      "evasion": 0,
+      "spa": 0,
+      "spd": 0,
+      "spe": 0
+     },
+     "moves": [],
+     "fainted": false,
+     "active": false,
+     "revealed": false,
+     "is_terastallized": false
+    }
+   ],
+   "clock": {
+    "decision_seconds_left": 85,
+    "bank_seconds_left": 420
+   }
+  },
+  "action_input": {
+   "session_id": "sample-game",
+   "action": {
+    "type": "select_lineup",
+    "roster": [
+     "tornadus",
+     "landorustherian",
+     "ironhands",
+     "chienpao",
+     "ironvaliant",
+     "kingambit"
+    ],
+    "bring_count": 4,
+    "lead_count": 2,
+    "instructions": "Choose exactly 4 species from `roster` to bring into battle, and which 2 of those 4 lead. Submit via play_action with action={'type': 'select_lineup', 'bring': [4 species from roster], 'leads': [2 of those 4 species]}."
+   },
+   "action_id": "select_lineup",
+   "state_version": 0
+  }
+ },
+ "doubles_turn": {
+  "observation": {
+   "turn": 1,
+   "format": "gen9vgc2025regi",
+   "finished": false,
+   "won": null,
+   "lost": null,
+   "weather": {},
+   "fields": {},
+   "side_conditions": {},
+   "opponent_side_conditions": {},
+   "team": {
+    "p1: Tornadus": {
+     "species": "tornadus",
+     "name": "Tornadus",
+     "current_hp": 186,
+     "max_hp": 186,
+     "current_hp_fraction": 1.0,
+     "status": null,
+     "ability": "prankster",
+     "item": "mentalherb",
+     "types": [
+      "FLYING"
+     ],
+     "base_stats": {
+      "atk": 115,
+      "def": 70,
+      "hp": 79,
+      "spa": 125,
+      "spd": 80,
+      "spe": 111
+     },
+     "boosts": {
+      "accuracy": 0,
+      "atk": -1,
+      "def": 0,
+      "evasion": 0,
+      "spa": 0,
+      "spd": 0,
+      "spe": 0
+     },
+     "moves": [
+      "bleakwindstorm",
+      "taunt",
+      "tailwind",
+      "protect"
+     ],
+     "fainted": false,
+     "active": true,
+     "revealed": true,
+     "is_terastallized": false
+    },
+    "p1: Landorus": {
+     "species": "landorustherian",
+     "name": "Landorus",
+     "current_hp": 164,
+     "max_hp": 164,
+     "current_hp_fraction": 1.0,
+     "status": null,
+     "ability": "intimidate",
+     "item": "choicescarf",
+     "types": [
+      "GROUND",
+      "FLYING"
+     ],
+     "base_stats": {
+      "atk": 145,
+      "def": 90,
+      "hp": 89,
+      "spa": 105,
+      "spd": 80,
+      "spe": 91
+     },
+     "boosts": {
+      "accuracy": 0,
+      "atk": 0,
+      "def": 0,
+      "evasion": 0,
+      "spa": 0,
+      "spd": 0,
+      "spe": 0
+     },
+     "moves": [
+      "earthquake",
+      "rockslide",
+      "uturn",
+      "protect"
+     ],
+     "fainted": false,
+     "active": false,
+     "revealed": false,
+     "is_terastallized": false
+    },
+    "p1: Iron Hands": {
+     "species": "ironhands",
+     "name": "Iron Hands",
+     "current_hp": 259,
+     "max_hp": 259,
+     "current_hp_fraction": 1.0,
+     "status": null,
+     "ability": "quarkdrive",
+     "item": "assaultvest",
+     "types": [
+      "FIGHTING",
+      "ELECTRIC"
+     ],
+     "base_stats": {
+      "atk": 140,
+      "def": 108,
+      "hp": 154,
+      "spa": 50,
+      "spd": 68,
+      "spe": 50
+     },
+     "boosts": {
+      "accuracy": 0,
+      "atk": -1,
+      "def": 0,
+      "evasion": 0,
+      "spa": 0,
+      "spd": 0,
+      "spe": 0
+     },
+     "moves": [
+      "fakeout",
+      "closecombat",
+      "wildcharge",
+      "drainpunch"
+     ],
+     "fainted": false,
+     "active": true,
+     "revealed": true,
+     "is_terastallized": false
+    },
+    "p1: Chien-Pao": {
+     "species": "chienpao",
+     "name": "Chien-Pao",
+     "current_hp": 156,
+     "max_hp": 156,
+     "current_hp_fraction": 1.0,
+     "status": null,
+     "ability": "swordofruin",
+     "item": "focussash",
+     "types": [
+      "DARK",
+      "ICE"
+     ],
+     "base_stats": {
+      "atk": 120,
+      "def": 80,
+      "hp": 80,
+      "spa": 90,
+      "spd": 65,
+      "spe": 135
+     },
+     "boosts": {
+      "accuracy": 0,
+      "atk": 0,
+      "def": 0,
+      "evasion": 0,
+      "spa": 0,
+      "spd": 0,
+      "spe": 0
+     },
+     "moves": [
+      "iciclecrash",
+      "sacredsword",
+      "suckerpunch",
+      "protect"
+     ],
+     "fainted": false,
+     "active": false,
+     "revealed": false,
+     "is_terastallized": false
+    },
+    "p1: Iron Valiant": {
+     "species": "ironvaliant",
+     "name": "Iron Valiant",
+     "current_hp": 149,
+     "max_hp": 149,
+     "current_hp_fraction": 1.0,
+     "status": null,
+     "ability": "quarkdrive",
+     "item": "boosterenergy",
+     "types": [
+      "FAIRY",
+      "FIGHTING"
+     ],
+     "base_stats": {
+      "atk": 130,
+      "def": 90,
+      "hp": 74,
+      "spa": 120,
+      "spd": 60,
+      "spe": 116
+     },
+     "boosts": {
+      "accuracy": 0,
+      "atk": 0,
+      "def": 0,
+      "evasion": 0,
+      "spa": 0,
+      "spd": 0,
+      "spe": 0
+     },
+     "moves": [
+      "moonblast",
+      "closecombat",
+      "thunderbolt",
+      "protect"
+     ],
+     "fainted": false,
+     "active": false,
+     "revealed": false,
+     "is_terastallized": false
+    },
+    "p1: Kingambit": {
+     "species": "kingambit",
+     "name": "Kingambit",
+     "current_hp": 207,
+     "max_hp": 207,
+     "current_hp_fraction": 1.0,
+     "status": null,
+     "ability": "supremeoverlord",
+     "item": "blackglasses",
+     "types": [
+      "DARK",
+      "STEEL"
+     ],
+     "base_stats": {
+      "atk": 135,
+      "def": 120,
+      "hp": 100,
+      "spa": 60,
+      "spd": 85,
+      "spe": 50
+     },
+     "boosts": {
+      "accuracy": 0,
+      "atk": 0,
+      "def": 0,
+      "evasion": 0,
+      "spa": 0,
+      "spd": 0,
+      "spe": 0
+     },
+     "moves": [
+      "suckerpunch",
+      "ironhead",
+      "kowtowcleave",
+      "protect"
+     ],
+     "fainted": false,
+     "active": false,
+     "revealed": false,
+     "is_terastallized": false
+    }
+   },
+   "opponent_team": {
+    "p2: Sneasler": {
+     "species": "sneasler",
+     "name": "Sneasler",
+     "current_hp": 100,
+     "max_hp": 100,
+     "current_hp_fraction": 1.0,
+     "status": null,
+     "ability": null,
+     "item": "unknown_item",
+     "types": [
+      "FIGHTING",
+      "POISON"
+     ],
+     "base_stats": {
+      "atk": 130,
+      "def": 60,
+      "hp": 80,
+      "spa": 40,
+      "spd": 80,
+      "spe": 120
+     },
+     "boosts": {
+      "accuracy": 0,
+      "atk": 0,
+      "def": 0,
+      "evasion": 0,
+      "spa": 0,
+      "spd": 0,
+      "spe": 0
+     },
+     "moves": [],
+     "fainted": false,
+     "active": true,
+     "revealed": true,
+     "is_terastallized": false
+    },
+    "p2: Arcanine": {
+     "species": "arcanine",
+     "name": "Arcanine",
+     "current_hp": 100,
+     "max_hp": 100,
+     "current_hp_fraction": 1.0,
+     "status": null,
+     "ability": "intimidate",
+     "item": "unknown_item",
+     "types": [
+      "FIRE"
+     ],
+     "base_stats": {
+      "atk": 110,
+      "def": 80,
+      "hp": 90,
+      "spa": 100,
+      "spd": 80,
+      "spe": 95
+     },
+     "boosts": {
+      "accuracy": 0,
+      "atk": 0,
+      "def": 0,
+      "evasion": 0,
+      "spa": 0,
+      "spd": 0,
+      "spe": 0
+     },
+     "moves": [],
+     "fainted": false,
+     "active": true,
+     "revealed": true,
+     "is_terastallized": false
+    }
+   },
+   "is_doubles": true,
+   "force_switch": [
+    false,
+    false
+   ],
+   "can_tera": [
+    true,
+    true
+   ],
+   "active_pokemon": [
+    {
+     "species": "tornadus",
+     "name": "Tornadus",
+     "current_hp": 186,
+     "max_hp": 186,
+     "current_hp_fraction": 1.0,
+     "status": null,
+     "ability": "prankster",
+     "item": "mentalherb",
+     "types": [
+      "FLYING"
+     ],
+     "base_stats": {
+      "atk": 115,
+      "def": 70,
+      "hp": 79,
+      "spa": 125,
+      "spd": 80,
+      "spe": 111
+     },
+     "boosts": {
+      "accuracy": 0,
+      "atk": -1,
+      "def": 0,
+      "evasion": 0,
+      "spa": 0,
+      "spd": 0,
+      "spe": 0
+     },
+     "moves": [
+      "bleakwindstorm",
+      "taunt",
+      "tailwind",
+      "protect"
+     ],
+     "fainted": false,
+     "active": true,
+     "revealed": true,
+     "is_terastallized": false
+    },
+    {
+     "species": "ironhands",
+     "name": "Iron Hands",
+     "current_hp": 259,
+     "max_hp": 259,
+     "current_hp_fraction": 1.0,
+     "status": null,
+     "ability": "quarkdrive",
+     "item": "assaultvest",
+     "types": [
+      "FIGHTING",
+      "ELECTRIC"
+     ],
+     "base_stats": {
+      "atk": 140,
+      "def": 108,
+      "hp": 154,
+      "spa": 50,
+      "spd": 68,
+      "spe": 50
+     },
+     "boosts": {
+      "accuracy": 0,
+      "atk": -1,
+      "def": 0,
+      "evasion": 0,
+      "spa": 0,
+      "spd": 0,
+      "spe": 0
+     },
+     "moves": [
+      "fakeout",
+      "closecombat",
+      "wildcharge",
+      "drainpunch"
+     ],
+     "fainted": false,
+     "active": true,
+     "revealed": true,
+     "is_terastallized": false
+    }
+   ],
+   "opponent_active_pokemon": [
+    {
+     "species": "sneasler",
+     "name": "Sneasler",
+     "current_hp": 100,
+     "max_hp": 100,
+     "current_hp_fraction": 1.0,
+     "status": null,
+     "ability": null,
+     "item": "unknown_item",
+     "types": [
+      "FIGHTING",
+      "POISON"
+     ],
+     "base_stats": {
+      "atk": 130,
+      "def": 60,
+      "hp": 80,
+      "spa": 40,
+      "spd": 80,
+      "spe": 120
+     },
+     "boosts": {
+      "accuracy": 0,
+      "atk": 0,
+      "def": 0,
+      "evasion": 0,
+      "spa": 0,
+      "spd": 0,
+      "spe": 0
+     },
+     "moves": [],
+     "fainted": false,
+     "active": true,
+     "revealed": true,
+     "is_terastallized": false
+    },
+    {
+     "species": "arcanine",
+     "name": "Arcanine",
+     "current_hp": 100,
+     "max_hp": 100,
+     "current_hp_fraction": 1.0,
+     "status": null,
+     "ability": "intimidate",
+     "item": "unknown_item",
+     "types": [
+      "FIRE"
+     ],
+     "base_stats": {
+      "atk": 110,
+      "def": 80,
+      "hp": 90,
+      "spa": 100,
+      "spd": 80,
+      "spe": 95
+     },
+     "boosts": {
+      "accuracy": 0,
+      "atk": 0,
+      "def": 0,
+      "evasion": 0,
+      "spa": 0,
+      "spd": 0,
+      "spe": 0
+     },
+     "moves": [],
+     "fainted": false,
+     "active": true,
+     "revealed": true,
+     "is_terastallized": false
+    }
+   ],
+   "available_moves": [
+    [
+     {
+      "id": "bleakwindstorm",
+      "type": "FLYING",
+      "category": "SPECIAL",
+      "base_power": 100,
+      "accuracy": 0.8,
+      "priority": 0,
+      "current_pp": 16,
+      "max_pp": 16,
+      "target": "ALL_ADJACENT_FOES",
+      "targets": [
+       0
+      ],
+      "target_options": [
+       {
+        "target": 0,
+        "side": "none",
+        "species": null
+       }
+      ]
+     },
+     {
+      "id": "taunt",
+      "type": "DARK",
+      "category": "STATUS",
+      "base_power": 0,
+      "accuracy": 1.0,
+      "priority": 0,
+      "current_pp": 32,
+      "max_pp": 32,
+      "target": "NORMAL",
+      "targets": [
+       -2,
+       1,
+       2
+      ],
+      "target_options": [
+       {
+        "target": -2,
+        "side": "ally",
+        "species": "ironhands"
+       },
+       {
+        "target": 1,
+        "side": "opponent",
+        "species": "sneasler"
+       },
+       {
+        "target": 2,
+        "side": "opponent",
+        "species": "arcanine"
+       }
+      ]
+     },
+     {
+      "id": "tailwind",
+      "type": "FLYING",
+      "category": "STATUS",
+      "base_power": 0,
+      "accuracy": 1.0,
+      "priority": 0,
+      "current_pp": 24,
+      "max_pp": 24,
+      "target": "ALLY_SIDE",
+      "targets": [
+       0
+      ],
+      "target_options": [
+       {
+        "target": 0,
+        "side": "none",
+        "species": null
+       }
+      ]
+     },
+     {
+      "id": "protect",
+      "type": "NORMAL",
+      "category": "STATUS",
+      "base_power": 0,
+      "accuracy": 1.0,
+      "priority": 4,
+      "current_pp": 16,
+      "max_pp": 16,
+      "target": "SELF",
+      "targets": [
+       0
+      ],
+      "target_options": [
+       {
+        "target": 0,
+        "side": "none",
+        "species": null
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "id": "fakeout",
+      "type": "NORMAL",
+      "category": "PHYSICAL",
+      "base_power": 40,
+      "accuracy": 1.0,
+      "priority": 3,
+      "current_pp": 16,
+      "max_pp": 16,
+      "target": "NORMAL",
+      "targets": [
+       -1,
+       1,
+       2
+      ],
+      "target_options": [
+       {
+        "target": -1,
+        "side": "ally",
+        "species": "tornadus"
+       },
+       {
+        "target": 1,
+        "side": "opponent",
+        "species": "sneasler"
+       },
+       {
+        "target": 2,
+        "side": "opponent",
+        "species": "arcanine"
+       }
+      ]
+     },
+     {
+      "id": "closecombat",
+      "type": "FIGHTING",
+      "category": "PHYSICAL",
+      "base_power": 120,
+      "accuracy": 1.0,
+      "priority": 0,
+      "current_pp": 8,
+      "max_pp": 8,
+      "target": "NORMAL",
+      "targets": [
+       -1,
+       1,
+       2
+      ],
+      "target_options": [
+       {
+        "target": -1,
+        "side": "ally",
+        "species": "tornadus"
+       },
+       {
+        "target": 1,
+        "side": "opponent",
+        "species": "sneasler"
+       },
+       {
+        "target": 2,
+        "side": "opponent",
+        "species": "arcanine"
+       }
+      ]
+     },
+     {
+      "id": "wildcharge",
+      "type": "ELECTRIC",
+      "category": "PHYSICAL",
+      "base_power": 90,
+      "accuracy": 1.0,
+      "priority": 0,
+      "current_pp": 24,
+      "max_pp": 24,
+      "target": "NORMAL",
+      "targets": [
+       -1,
+       1,
+       2
+      ],
+      "target_options": [
+       {
+        "target": -1,
+        "side": "ally",
+        "species": "tornadus"
+       },
+       {
+        "target": 1,
+        "side": "opponent",
+        "species": "sneasler"
+       },
+       {
+        "target": 2,
+        "side": "opponent",
+        "species": "arcanine"
+       }
+      ]
+     },
+     {
+      "id": "drainpunch",
+      "type": "FIGHTING",
+      "category": "PHYSICAL",
+      "base_power": 75,
+      "accuracy": 1.0,
+      "priority": 0,
+      "current_pp": 16,
+      "max_pp": 16,
+      "target": "NORMAL",
+      "targets": [
+       -1,
+       1,
+       2
+      ],
+      "target_options": [
+       {
+        "target": -1,
+        "side": "ally",
+        "species": "tornadus"
+       },
+       {
+        "target": 1,
+        "side": "opponent",
+        "species": "sneasler"
+       },
+       {
+        "target": 2,
+        "side": "opponent",
+        "species": "arcanine"
+       }
+      ]
+     }
+    ]
+   ],
+   "available_switches": [
+    [
+     {
+      "species": "landorustherian",
+      "name": "Landorus",
+      "current_hp": 164,
+      "max_hp": 164,
+      "current_hp_fraction": 1.0,
+      "status": null,
+      "ability": "intimidate",
+      "item": "choicescarf",
+      "types": [
+       "GROUND",
+       "FLYING"
+      ],
+      "base_stats": {
+       "atk": 145,
+       "def": 90,
+       "hp": 89,
+       "spa": 105,
+       "spd": 80,
+       "spe": 91
+      },
+      "boosts": {
+       "accuracy": 0,
+       "atk": 0,
+       "def": 0,
+       "evasion": 0,
+       "spa": 0,
+       "spd": 0,
+       "spe": 0
+      },
+      "moves": [
+       "earthquake",
+       "rockslide",
+       "uturn",
+       "protect"
+      ],
+      "fainted": false,
+      "active": false,
+      "revealed": false,
+      "is_terastallized": false
+     },
+     {
+      "species": "ironvaliant",
+      "name": "Iron Valiant",
+      "current_hp": 149,
+      "max_hp": 149,
+      "current_hp_fraction": 1.0,
+      "status": null,
+      "ability": "quarkdrive",
+      "item": "boosterenergy",
+      "types": [
+       "FAIRY",
+       "FIGHTING"
+      ],
+      "base_stats": {
+       "atk": 130,
+       "def": 90,
+       "hp": 74,
+       "spa": 120,
+       "spd": 60,
+       "spe": 116
+      },
+      "boosts": {
+       "accuracy": 0,
+       "atk": 0,
+       "def": 0,
+       "evasion": 0,
+       "spa": 0,
+       "spd": 0,
+       "spe": 0
+      },
+      "moves": [
+       "moonblast",
+       "closecombat",
+       "thunderbolt",
+       "protect"
+      ],
+      "fainted": false,
+      "active": false,
+      "revealed": false,
+      "is_terastallized": false
+     }
+    ],
+    [
+     {
+      "species": "landorustherian",
+      "name": "Landorus",
+      "current_hp": 164,
+      "max_hp": 164,
+      "current_hp_fraction": 1.0,
+      "status": null,
+      "ability": "intimidate",
+      "item": "choicescarf",
+      "types": [
+       "GROUND",
+       "FLYING"
+      ],
+      "base_stats": {
+       "atk": 145,
+       "def": 90,
+       "hp": 89,
+       "spa": 105,
+       "spd": 80,
+       "spe": 91
+      },
+      "boosts": {
+       "accuracy": 0,
+       "atk": 0,
+       "def": 0,
+       "evasion": 0,
+       "spa": 0,
+       "spd": 0,
+       "spe": 0
+      },
+      "moves": [
+       "earthquake",
+       "rockslide",
+       "uturn",
+       "protect"
+      ],
+      "fainted": false,
+      "active": false,
+      "revealed": false,
+      "is_terastallized": false
+     },
+     {
+      "species": "ironvaliant",
+      "name": "Iron Valiant",
+      "current_hp": 149,
+      "max_hp": 149,
+      "current_hp_fraction": 1.0,
+      "status": null,
+      "ability": "quarkdrive",
+      "item": "boosterenergy",
+      "types": [
+       "FAIRY",
+       "FIGHTING"
+      ],
+      "base_stats": {
+       "atk": 130,
+       "def": 90,
+       "hp": 74,
+       "spa": 120,
+       "spd": 60,
+       "spe": 116
+      },
+      "boosts": {
+       "accuracy": 0,
+       "atk": 0,
+       "def": 0,
+       "evasion": 0,
+       "spa": 0,
+       "spd": 0,
+       "spe": 0
+      },
+      "moves": [
+       "moonblast",
+       "closecombat",
+       "thunderbolt",
+       "protect"
+      ],
+      "fainted": false,
+      "active": false,
+      "revealed": false,
+      "is_terastallized": false
+     }
+    ]
+   ],
+   "target_legend": {
+    "-1": "board position A on your side (always slot 0's position)",
+    "-2": "board position B on your side (always slot 1's position)",
+    "1": "board position A on the opponent's side",
+    "2": "board position B on the opponent's side",
+    "0": "no target needed (self/field/spread move)"
+   },
+   "waiting_for_action": true,
+   "clock": {
+    "decision_seconds_left": 50,
+    "bank_seconds_left": 420
+   }
+  },
+  "action_input": {
+   "session_id": "sample-game",
+   "action": {
+    "type": "doubles_turn",
+    "slots": [
+     {
+      "slot": 0,
+      "board_position": -1,
+      "active": {
+       "species": "tornadus",
+       "name": "Tornadus",
+       "current_hp": 186,
+       "max_hp": 186,
+       "current_hp_fraction": 1.0,
+       "status": null,
+       "ability": "prankster",
+       "item": "mentalherb",
+       "types": [
+        "FLYING"
+       ],
+       "base_stats": {
+        "atk": 115,
+        "def": 70,
+        "hp": 79,
+        "spa": 125,
+        "spd": 80,
+        "spe": 111
+       },
+       "boosts": {
+        "accuracy": 0,
+        "atk": -1,
+        "def": 0,
+        "evasion": 0,
+        "spa": 0,
+        "spd": 0,
+        "spe": 0
+       },
+       "moves": [
+        "bleakwindstorm",
+        "taunt",
+        "tailwind",
+        "protect"
+       ],
+       "fainted": false,
+       "active": true,
+       "revealed": true,
+       "is_terastallized": false
+      },
+      "force_switch": false,
+      "options": [
+       {
+        "type": "move",
+        "move_id": "bleakwindstorm",
+        "base_power": 100,
+        "category": "SPECIAL",
+        "move_type": "FLYING",
+        "current_pp": 16,
+        "accuracy": 0.8,
+        "targets": [
+         0
+        ],
+        "target_options": [
+         {
+          "target": 0,
+          "side": "none",
+          "species": null
+         }
+        ]
+       },
+       {
+        "type": "move",
+        "move_id": "taunt",
+        "base_power": 0,
+        "category": "STATUS",
+        "move_type": "DARK",
+        "current_pp": 32,
+        "accuracy": 1.0,
+        "targets": [
+         -2,
+         1,
+         2
+        ],
+        "target_options": [
+         {
+          "target": -2,
+          "side": "ally",
+          "species": "ironhands"
+         },
+         {
+          "target": 1,
+          "side": "opponent",
+          "species": "sneasler"
+         },
+         {
+          "target": 2,
+          "side": "opponent",
+          "species": "arcanine"
+         }
+        ]
+       },
+       {
+        "type": "move",
+        "move_id": "tailwind",
+        "base_power": 0,
+        "category": "STATUS",
+        "move_type": "FLYING",
+        "current_pp": 24,
+        "accuracy": 1.0,
+        "targets": [
+         0
+        ],
+        "target_options": [
+         {
+          "target": 0,
+          "side": "none",
+          "species": null
+         }
+        ]
+       },
+       {
+        "type": "move",
+        "move_id": "protect",
+        "base_power": 0,
+        "category": "STATUS",
+        "move_type": "NORMAL",
+        "current_pp": 16,
+        "accuracy": 1.0,
+        "targets": [
+         0
+        ],
+        "target_options": [
+         {
+          "target": 0,
+          "side": "none",
+          "species": null
+         }
+        ]
+       },
+       {
+        "type": "switch",
+        "species": "landorustherian"
+       },
+       {
+        "type": "switch",
+        "species": "ironvaliant"
+       }
+      ]
+     },
+     {
+      "slot": 1,
+      "board_position": -2,
+      "active": {
+       "species": "ironhands",
+       "name": "Iron Hands",
+       "current_hp": 259,
+       "max_hp": 259,
+       "current_hp_fraction": 1.0,
+       "status": null,
+       "ability": "quarkdrive",
+       "item": "assaultvest",
+       "types": [
+        "FIGHTING",
+        "ELECTRIC"
+       ],
+       "base_stats": {
+        "atk": 140,
+        "def": 108,
+        "hp": 154,
+        "spa": 50,
+        "spd": 68,
+        "spe": 50
+       },
+       "boosts": {
+        "accuracy": 0,
+        "atk": -1,
+        "def": 0,
+        "evasion": 0,
+        "spa": 0,
+        "spd": 0,
+        "spe": 0
+       },
+       "moves": [
+        "fakeout",
+        "closecombat",
+        "wildcharge",
+        "drainpunch"
+       ],
+       "fainted": false,
+       "active": true,
+       "revealed": true,
+       "is_terastallized": false
+      },
+      "force_switch": false,
+      "options": [
+       {
+        "type": "move",
+        "move_id": "fakeout",
+        "base_power": 40,
+        "category": "PHYSICAL",
+        "move_type": "NORMAL",
+        "current_pp": 16,
+        "accuracy": 1.0,
+        "targets": [
+         -1,
+         1,
+         2
+        ],
+        "target_options": [
+         {
+          "target": -1,
+          "side": "ally",
+          "species": "tornadus"
+         },
+         {
+          "target": 1,
+          "side": "opponent",
+          "species": "sneasler"
+         },
+         {
+          "target": 2,
+          "side": "opponent",
+          "species": "arcanine"
+         }
+        ]
+       },
+       {
+        "type": "move",
+        "move_id": "closecombat",
+        "base_power": 120,
+        "category": "PHYSICAL",
+        "move_type": "FIGHTING",
+        "current_pp": 8,
+        "accuracy": 1.0,
+        "targets": [
+         -1,
+         1,
+         2
+        ],
+        "target_options": [
+         {
+          "target": -1,
+          "side": "ally",
+          "species": "tornadus"
+         },
+         {
+          "target": 1,
+          "side": "opponent",
+          "species": "sneasler"
+         },
+         {
+          "target": 2,
+          "side": "opponent",
+          "species": "arcanine"
+         }
+        ]
+       },
+       {
+        "type": "move",
+        "move_id": "wildcharge",
+        "base_power": 90,
+        "category": "PHYSICAL",
+        "move_type": "ELECTRIC",
+        "current_pp": 24,
+        "accuracy": 1.0,
+        "targets": [
+         -1,
+         1,
+         2
+        ],
+        "target_options": [
+         {
+          "target": -1,
+          "side": "ally",
+          "species": "tornadus"
+         },
+         {
+          "target": 1,
+          "side": "opponent",
+          "species": "sneasler"
+         },
+         {
+          "target": 2,
+          "side": "opponent",
+          "species": "arcanine"
+         }
+        ]
+       },
+       {
+        "type": "move",
+        "move_id": "drainpunch",
+        "base_power": 75,
+        "category": "PHYSICAL",
+        "move_type": "FIGHTING",
+        "current_pp": 16,
+        "accuracy": 1.0,
+        "targets": [
+         -1,
+         1,
+         2
+        ],
+        "target_options": [
+         {
+          "target": -1,
+          "side": "ally",
+          "species": "tornadus"
+         },
+         {
+          "target": 1,
+          "side": "opponent",
+          "species": "sneasler"
+         },
+         {
+          "target": 2,
+          "side": "opponent",
+          "species": "arcanine"
+         }
+        ]
+       },
+       {
+        "type": "switch",
+        "species": "landorustherian"
+       },
+       {
+        "type": "switch",
+        "species": "ironvaliant"
+       }
+      ]
+     }
+    ],
+    "target_legend": {
+     "-1": "board position A on your side (always slot 0's position)",
+     "-2": "board position B on your side (always slot 1's position)",
+     "1": "board position A on the opponent's side",
+     "2": "board position B on the opponent's side",
+     "0": "no target needed (self/field/spread move)"
+    },
+    "instructions": "Submit one action for slot 0 and one for slot 1 together via play_action with action={'type':'doubles_turn','slot_0':{...},'slot_1':{...}}. Each slot is {'type':'move','move_id':...,'target': <int>} (target required unless the move's only legal target is 0), {'type':'switch','species':...}, or {'type':'pass'} (required when this slot's own options list is just [{'type':'pass'}]). IMPORTANT: -1 and -2 are FIXED board positions (see target_legend), not 'self'/'ally' labels -- check each slot's own board_position to know which one it is. For slot 0 (board_position -1), -1 means targeting itself and -2 means its ally. For slot 1 (board_position -2), it's the reverse: -2 is itself and -1 is its ally. Never assume -1 always means self. Simplest: read each move's target_options, which names every legal target for that slot as side 'opponent', 'ally' or 'self' with the species standing there now -- then submit that option's integer as 'target'. Targeting your own ally is legal but hits your own Pok\u00e9mon."
+   },
+   "action_id": "doubles_turn",
+   "state_version": 1
+  }
+ }
+}

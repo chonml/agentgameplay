@@ -14,15 +14,20 @@ from dataclasses import dataclass
 
 _P = r"(?:player\s*|p)(\d+)"
 SEER_CLAIM_RE = re.compile(
-    r"\b(?:i\s*am|i'm|im|as|claiming|claim)\s+(?:the\s+|a\s+)?seer\b|\bseer\s+here\b|\bi\s+claim\s+seer\b|\bmy\s+(?:seer\s+)?(?:check|investigation)s?\b",
+    r"\b(?:i\s*am|i'm|im|as|claiming|claim)\s+(?:the\s+|a\s+)?(?:real\s+|true\s+|actual\s+|only\s+)?seer\b"
+    r"|\bseer\s+here\b|\bi\s+claim\s+seer\b|\bmy\s+(?:seer\s+)?(?:check|investigation)s?\b",
     re.IGNORECASE,
 )
 # "I checked Player3: wolf", "investigated Player 3 - he is a villager", "Player3 is a wolf (I checked)"
+# Between the player and the verdict: up to 30 characters of anything but a sentence end or another
+# player ("checked Player6 on night 1: wolf", "investigated Player 3 - he is a villager").
+_GAP = r"(?:(?!player|\bp\d)[^.!?\n]){0,30}?"
 CHECK_RE = re.compile(
-    rf"(?:checked|investigated|investigate|check(?:ing)?|scanned|looked at|saw|found|learned|confirmed|know)\s+{_P}\D{{0,25}}?\b(wolf|werewolf|villager|innocent|town|clean)\b",
+    rf"(?:checked|investigated|investigate|check(?:ing)?|scanned|looked at|saw|found|learned|confirmed|know)\s+{_P}{_GAP}\b(wolf|werewolf|villager|innocent|town|clean)\b",
     re.IGNORECASE,
 )
-IS_RE = re.compile(rf"{_P}\s+(?:is|=)\s+(?:a\s+|the\s+)?(wolf|werewolf|villager|innocent|town|clean)\b", re.IGNORECASE)
+# "Player3 is a wolf", "Player3: wolf", "P3 = villager", "Player3 - wolf"
+IS_RE = re.compile(rf"{_P}\s*(?:is|=|:|-|–|—)\s*(?:a\s+|the\s+)?(wolf|werewolf|villager|innocent|town|clean)\b", re.IGNORECASE)
 ACCUSE_RE = re.compile(
     rf"(?:suspect|suspicious|sus\b|accuse|accusing|vote|voting|eliminate|target|lynch)\w*\s+(?:for\s+|on\s+|out\s+)?{_P}",
     re.IGNORECASE,

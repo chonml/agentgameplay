@@ -16,6 +16,14 @@ simulator:
 - Reported checks count in proportion to how credible the reporter is.
 - Finally the probabilities are shifted so they sum to the number of wolves
   still unidentified, keeping them consistent with the death count.
+
+Then the exact enumeration of role assignments (``worlds.py``) is blended in: the
+two estimates are averaged in log-odds, and wherever the enumeration is certain
+(a claimant whose checks contradict a revealed role cannot be the seer, and so on)
+it wins outright. For wolves it removes provably false seer claimants from P(seer).
+On 3,000 offline games per seed against the scripted bots the blend matched or
+slightly beat the heuristic alone; its real use is against fake claims, which those
+bots never make.
 """
 
 from __future__ import annotations
@@ -25,6 +33,7 @@ from dataclasses import dataclass, field
 
 from .claims import Claim
 from .view import WolfView
+from .worlds import exact_beliefs
 
 VOTE_ON_INNOCENT = 0.7
 VOTE_ON_WOLF = -1.0
@@ -81,9 +90,16 @@ def compute_belief(view: WolfView, claims: list[Claim]) -> Belief:
     belief.seer_claimants = tuple(seer_claimants)
     belief.accusations_today = _accusations(view, claims)
 
+    exact = exact_beliefs(view, claims)
     if view.role == "wolf":
         belief.p_wolf = {s: (1.0 if s in view.allies else 0.0) for s in others}
         belief.p_seer = _seer_beliefs(view, claims, seer_claimants)
+        if exact is not None:  # a claimant whose checks contradict what wolves know is not the seer
+            ruled_out = {s for s, p in exact.p_seer.items() if p == 0.0 and belief.p_seer.get(s, 0) > 0}
+            if ruled_out and len(ruled_out) < len(belief.p_seer):
+                kept = {s: (0.0 if s in ruled_out else p) for s, p in belief.p_seer.items()}
+                total = sum(kept.values()) or 1.0
+                belief.p_seer = {s: p / total for s, p in kept.items()}
         return belief
 
     known_wolf = {s for s in others if view.checks.get(s) is True}
@@ -154,6 +170,14 @@ def compute_belief(view: WolfView, claims: list[Claim]) -> Belief:
             logits[c.target] += (CHECK_WOLF if c.is_wolf else CHECK_VILLAGER) * weight
 
     belief.p_wolf = _normalize(logits, wolves_unknown)
+    if exact is not None:  # blend with the exact enumeration (worlds.py); its certainties win outright
+        for s, p in exact.p_wolf.items():
+            if s not in belief.p_wolf:
+                continue
+            if p in (0.0, 1.0):
+                belief.p_wolf[s] = p
+            else:  # average the two estimates in log-odds
+                belief.p_wolf[s] = _sigmoid((_logit(p) + _logit(belief.p_wolf[s])) / 2)
     for s in known_wolf:
         belief.p_wolf[s] = 1.0
     for s in known_inno:

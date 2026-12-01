@@ -50,8 +50,50 @@ ROLE_GUIDES = {
 }
 
 
+PLAN_GUIDE = """Strategy notes for planning a Werewolf day.
+
+Count first. Wolves alive = starting wolves minus revealed wolves ("table.wolves_left_est"). A day is CRITICAL ("table.critical_day") when one wrong elimination lets the wolves reach parity by the next morning (2 x wolves alive >= alive - 2). On a critical day the village must put every vote on ONE player: a split or a tie eliminates nobody, and that helps the wolves too.
+
+Evidence, strongest first:
+1. A revealed role that contradicts a claim. A claimant who "cleared" a player later revealed as a wolf, or "found" a wolf later revealed as a villager, is a wolf.
+2. The checks of a seer claimant nobody contradicts.
+3. The vote record: who voted for players later revealed as villagers; who did not vote for a revealed wolf; who switched late to save someone; pairs who never vote for each other; who abstained.
+4. Who pushed hardest for an eliminated villager, and who defended a revealed wolf.
+5. Night kills: the wolves kill whoever they fear (a seer, a sharp accuser). The killed player's suspects deserve a closer look, and the players they trusted are less likely wolves.
+Being quiet or vague on day 1 is weak evidence; do not build the day on it.
+
+Seer claims. One uncontested claimant is probably real: protect them and let them direct the vote. Two claimants: at least one is a wolf; trust the one whose checks fit the revealed roles and the votes. A counter-claim that appears only when a wolf is accused is suspicious.
+
+Seer. Reveal when you have found a wolf, when the table is about to eliminate a villager you have cleared (or you), or when you will probably die tonight; give every check with its night. Once revealed you will likely be killed: make today count. Check at night the players who drive votes and anyone you cannot read.
+
+Wolves. Look helpful and blend in: vote with the majority, give ordinary reasons from the public record, never both push the same outlier. Kill order: a likely or revealed seer, then the most persuasive villager, then whoever suspects you or your ally. Agree on one kill target in private (a tie goes to the lower seat). If the real seer has exposed your ally and the vote is lost, voting with the table can keep your own cover, unless the day is critical. A fake seer claim is strong but risky: use it only to save the game, and give checks that fit every revealed role.
+
+Messages. Short and concrete: one point per line, name seats, cite the vote record or a claim, and ask a question that makes a suspect commit. Never reveal private information you did not decide to reveal.
+
+Plan fields for Werewolf:
+- "read": who is likely what and why, by seat ("Player3 wolf-leaning: voted out villager Player5 and defended Player1").
+- "vote_target": the seat this seat should vote for today (null if it truly depends on the discussion), and "vote_unless": the condition that should change it.
+- "night_target": tonight's kill (wolves) or check (seer), else null.
+- "say": up to three ready-to-send public lines (under 40 words each), in the order to use them; a wolf's private night-target line goes in "rules" instead."""
+
+
 def system_blocks(role: str | None) -> list[str]:
     return [RULES, ROLE_GUIDES.get(role or "", ROLE_GUIDES["villager"])]
+
+
+def planner_blocks(role: str | None) -> list[str]:
+    return [*system_blocks(role), PLAN_GUIDE]
+
+
+def plan_properties() -> dict:
+    """The Werewolf fields of an orchestrator plan (the core fields are added by gamecore.plan)."""
+    return {
+        "read": {"type": "string"},
+        "vote_target": {"type": ["integer", "null"]},
+        "vote_unless": {"type": "string"},
+        "night_target": {"type": ["integer", "null"]},
+        "say": {"type": "array", "items": {"type": "string"}},
+    }
 
 
 def action_schema(ids: list[str]) -> dict:

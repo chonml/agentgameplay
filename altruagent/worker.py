@@ -33,7 +33,7 @@ from .client import AltruAgentClient
 from .console import print_line
 from .errors import AuthenticationError, PlatformError, is_transient_error
 from .mcp_game import MCPGameSession
-from .models import Match
+from .models import DecisionContext, Match
 from .runner import DecisionError, UnsupportedGameFlowError, _is_transient
 from .runner import run_match as _default_run_match
 
@@ -148,6 +148,10 @@ def run_worker(
 
         contestant = create_agent()
         final_state = run_match_fn(match, worker_input.agent_id, contestant)
+        report_game_end(contestant, final_state, DecisionContext(
+            session_id=worker_input.session_id, tournament_id=worker_input.tournament_id,
+            game_type=worker_input.game_type, agent_id=worker_input.agent_id, seat_position=None,
+        ), print_line)
         print_line(
             f"[worker pid={pid}] match finished session_id={worker_input.session_id} "
             f"termination_reason={final_state.termination_reason}"
@@ -182,6 +186,18 @@ _OUTCOME_WORDS = {"win": "won", "loss": "lost", "draw": "drew", "resigned": "res
 
 def _number(value) -> float | None:
     return value if isinstance(value, (int, float)) and not isinstance(value, bool) else None
+
+
+def report_game_end(contestant: object, final_state, context: DecisionContext, print_line: Callable[[str], None]) -> None:
+    """Hand a finished game to the agent's optional ``on_game_end(final_state, context)``
+    (for its own records). A failure there is printed and never changes the worker's exit."""
+    hook = getattr(contestant, "on_game_end", None)
+    if hook is None:
+        return
+    try:
+        hook(final_state, context)
+    except Exception as exc:  # noqa: BLE001 - contestant code; the game is already over
+        print_line(f"on_game_end raised {exc!r}")
 
 
 def _score(final_state, agent_id: str) -> float | None:
@@ -371,6 +387,7 @@ def run_tournament_worker(
             seat_position=grant.seat_position,
         )
         final_state = run_game_fn(game, context, contestant)
+        report_game_end(contestant, final_state, context, lambda line: print_line(f"{label} {line}"))
         print_line(f"{label} {finished_line(final_state, grant.agent_id, grant.seat_position)}")
         return EXIT_SUCCESS
     except KeyboardInterrupt:
