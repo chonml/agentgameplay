@@ -127,6 +127,24 @@ def route(kind: str, view: WolfView) -> tuple[str, str]:
     return ("strong" if alive <= 5 or seer_news else "main"), "low"
 
 
+def critical_day(view: WolfView) -> bool:
+    """One wrong elimination today lets the wolves reach parity by the next morning."""
+    wolves = view.wolves_alive_est
+    return wolves > 0 and 2 * wolves >= len(view.alive) - 2
+
+
+def plan_route(kind: str, view: WolfView, orchestrator_tier: str, executor_tier: str = "fast") -> tuple[str, str]:
+    """(tier, effort) while an orchestrator plans: the fast executor makes the decision, except
+    the ones that can lose the game outright (the vote and the talk on a critical day, and the
+    seer revealing a living wolf), which the orchestrator makes itself."""
+    seer_news = view.role == "seer" and any(is_wolf and seat in view.alive for seat, is_wolf in view.checks.items())
+    if kind == DAY_VOTE and critical_day(view):
+        return orchestrator_tier, "medium"
+    if kind == "message" and (critical_day(view) or seer_news):
+        return orchestrator_tier, "low"
+    return executor_tier, ("low" if kind == "message" else "medium")
+
+
 def public_reason(kind: str, view: WolfView, seat: int | None, model_summary: str | None) -> str | None:
     """The spectator-visible reason sent with a move. Wolves and the seer get a
     code-written line (a model summary could leak a role); villagers may use theirs."""
@@ -149,7 +167,8 @@ def clean_message(text: str, *, max_words: int = 40, max_chars: int = 280) -> st
     return cut[: end + 1] if end >= 30 else cut
 
 
-def fallback_messages(view: WolfView, belief: Belief, hint: int | None = None) -> list[tuple[str, int | None]]:
+def fallback_messages(view: WolfView, belief: Belief, hint: int | None = None,
+                      named_me: int = 0) -> list[tuple[str, int | None]]:
     """Scripted things to say when the model is unavailable: (text, private recipient or None).
 
     The seer shares what it found, villagers name their top suspect, wolves whisper a night
@@ -171,6 +190,11 @@ def fallback_messages(view: WolfView, belief: Belief, hint: int | None = None) -
     wolves = [s for s, is_wolf in view.checks.items() if is_wolf and s in view.alive]
     if view.role == "seer" and wolves:
         out.append((f"I am the seer. I checked Player{wolves[0]}: wolf. Vote Player{wolves[0]}.", None))
+        return out
+    pressure = max(belief.accusations_today.get(view.me, 0), named_me)  # named_me: players naming me today
+    if view.role == "seer" and pressure >= 2 and not belief.seer_claimants:
+        found = ", ".join(f"Player{s}: {'wolf' if w else 'villager'}" for s, w in sorted(view.checks.items()))
+        out.append((f"I am the seer. My checks: {found or 'none yet'}. Voting me out helps the wolves.", None))
         return out
     if view.role == "seer" and belief.seer_claimants:
         found = ", ".join(f"Player{s}: {'wolf' if w else 'villager'}" for s, w in sorted(view.checks.items()))

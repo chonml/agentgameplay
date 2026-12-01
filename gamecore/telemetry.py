@@ -18,6 +18,10 @@ class DecisionLog:
         if self._path:
             self._path.parent.mkdir(parents=True, exist_ok=True)
 
+    @property
+    def path(self) -> Path | None:
+        return self._path
+
     def write(self, **fields: object) -> None:
         if not self._path:
             return

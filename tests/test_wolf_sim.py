@@ -4,11 +4,11 @@ import random
 
 from altruagent import TERMINATE_MESSAGING, SendMessage
 from wolfagent.agent import WerewolfAgent
-from wolfagent.config import load_config
+from gamecore.config import load_config
 from wolfagent.sim.bots import HeuristicBot, RandomBot
 from wolfagent.sim.engine import WerewolfSim
 from wolfagent.sim.harness import run_games
-from wolfagent.telemetry import DecisionLog
+from gamecore.telemetry import DecisionLog
 
 
 class Scripted:

@@ -1,6 +1,7 @@
 """Claude client for structured decisions.
 
-One method, ``ask``: send a stable cached system prompt plus a volatile user
+One method, ``ask``: send a stable cached system prompt (plus, optionally, the
+orchestrator's current plan as its own cached block) and a volatile user
 message, get back a JSON object that matches a schema. Every call is gated by
 the spend governor and recorded in the ledger. Anything that stops a usable
 answer (budget, refusal, truncation, timeout, API error) raises
@@ -34,6 +35,8 @@ class AskRequest:
     max_tokens: int = 2000  # covers adaptive thinking plus the JSON answer
     effort: str = "low"
     timeout: float = 40.0
+    plan: str | None = None  # the orchestrator's current plan, sent after the stable blocks
+    max_retries: int = 1  # SDK retries on timeout/5xx; 0 where a clock or a fallback makes a retry worthless
 
 
 @dataclass
@@ -75,12 +78,16 @@ class ClaudeClient:
         model = self._config.models[decision.tier]
         system = [{"type": "text", "text": text} for text in request.system]
         if system:
-            system[-1]["cache_control"] = {"type": "ephemeral"}  # one breakpoint after the stable prefix
+            system[-1]["cache_control"] = {"type": "ephemeral"}  # breakpoint after the stable prefix
+        if request.plan:
+            # Its own breakpoint: the plan is reused by several decisions, and a new plan
+            # still reads the stable prefix from the cache.
+            system.append({"type": "text", "text": request.plan, "cache_control": {"type": "ephemeral"}})
 
         started = time.monotonic()
         try:
 
-            response = self._client().with_options(timeout=request.timeout).messages.create(
+            response = self._client().with_options(timeout=request.timeout, max_retries=request.max_retries).messages.create(
                 model=model,
                 max_tokens=request.max_tokens,
                 system=system,

@@ -6,8 +6,8 @@ from altruagent import TERMINATE_MESSAGING, SendMessage, WithReasoning
 from wolfagent import policy
 from wolfagent.agent import WerewolfAgent
 from wolfagent.belief import compute_belief
-from wolfagent.config import load_config
-from wolfagent.llm import AskResult, LLMUnavailable
+from gamecore.config import load_config
+from gamecore.llm import AskResult, LLMUnavailable
 from wolfagent.view import parse_view
 from tests.wolf_fixtures import ctx, raw_state, state, vote_actions
 
@@ -212,7 +212,7 @@ def test_wolves_get_a_third_message_so_the_whisper_costs_no_public_line():
 def test_the_decision_log_records_our_own_public_output_and_never_opponent_chat(tmp_path):
     import json
 
-    from wolfagent.telemetry import DecisionLog
+    from gamecore.telemetry import DecisionLog
 
     path = tmp_path / "d.jsonl"
     a = WerewolfAgent(llm=FakeLLM({"reasoning_summary": "Player3 abstained.", "action_id": "3"},
@@ -230,7 +230,7 @@ def test_the_decision_log_records_our_own_public_output_and_never_opponent_chat(
 def test_the_decision_log_records_deaths_and_the_last_vote_so_a_game_can_be_explained(tmp_path):
     import json
 
-    from wolfagent.telemetry import DecisionLog
+    from gamecore.telemetry import DecisionLog
 
     path = tmp_path / "d.jsonl"
     a = WerewolfAgent(llm=FakeLLM({"reasoning_summary": "Player3 abstained.", "action_id": "3"},

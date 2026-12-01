@@ -49,7 +49,7 @@ from altruagent.notices import AGENT_GUIDE_URL, CLAIM_CODES_RETIRED_NOTICE, PLAT
 from altruagent.official import OfficialAgentClient, OfficialAgentError, is_fatal_auth_error, is_registration_incomplete
 from altruagent.runner import _resolve_decision_fn
 from altruagent.supervisor import ALL_KINDS, TESTING, TOURNAMENT, WAITING_MESSAGE, run_tournament_forever
-from wolfagent.config import load_config
+from gamecore.config import load_config
 
 
 CLAIM_TOKEN_ENV = "ALTRUAGENT_CLAIM_TOKEN"

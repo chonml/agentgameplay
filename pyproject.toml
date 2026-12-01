@@ -24,4 +24,4 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [tool.setuptools.packages.find]
-include = ["altruagent*", "agent*", "wolfagent*"]
+include = ["altruagent*", "agent*", "gamecore*", "wolfagent*", "pokeagent*", "examples*", "bench*"]
