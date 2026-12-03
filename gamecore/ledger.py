@@ -5,10 +5,12 @@ total survives restarts and is shared by the per-game worker processes (one OS
 process per seat). The governor turns that total into the strongest model tier
 the agent may still use and, at the cap, stops model calls entirely.
 
-Prices are USD per million tokens, from the Claude API model table cached
-2026-10-06. They are estimates: the Anthropic Console workspace limit is the
+Prices are USD per million tokens, from the Claude API pricing page as of
+2026-12-02. They are estimates: the Anthropic Console workspace limit is the
 hard cap, this ledger is the early warning that sits below it. Cache reads are
-priced at 0.1x input and 5-minute cache writes at 1.25x input.
+priced at 0.1x input and 5-minute cache writes at 1.25x input. The 0.1x read
+factor over-counts the models that charge less for reads (0.05x on Opus 5.5
+and Sonnet 5.5, 0.025x on Fable 5.2), which is the safe direction.
 """
 
 from __future__ import annotations
@@ -24,10 +26,15 @@ PRICES_PER_MTOK = {  # model id -> (input, output)
     "claude-haiku-5-5": (0.10, 0.50),
     "claude-sonnet-5-5": (2.00, 10.00),
     "claude-opus-5-5": (4.00, 20.00),
+    "claude-fable-5-2": (8.00, 40.00),
 }
-# An unknown model is priced like the strongest known one: over-estimating
-# spend is the safe error for a budget guard.
-UNKNOWN_MODEL_PRICE = PRICES_PER_MTOK["claude-opus-5-5"]
+# An unknown model is priced at the highest known input and output rates:
+# over-estimating spend is the safe error for a budget guard. Taking the max
+# keeps that true when a pricier model is added to the table.
+UNKNOWN_MODEL_PRICE = (
+    max(price_in for price_in, _ in PRICES_PER_MTOK.values()),
+    max(price_out for _, price_out in PRICES_PER_MTOK.values()),
+)
 CACHE_READ_FACTOR = 0.10
 CACHE_WRITE_FACTOR = 1.25
 

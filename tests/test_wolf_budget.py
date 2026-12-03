@@ -5,7 +5,7 @@ from types import SimpleNamespace
 import pytest
 
 from gamecore.config import load_config
-from gamecore.ledger import Governor, Ledger, price_usd
+from gamecore.ledger import PRICES_PER_MTOK, UNKNOWN_MODEL_PRICE, Governor, Ledger, price_usd
 from gamecore.llm import AskRequest, ClaudeClient, LLMUnavailable
 
 
@@ -31,7 +31,19 @@ def test_price_usd_counts_cache_reads_cheaper_and_unknown_models_as_the_priciest
     plain = price_usd("claude-sonnet-5-5", input_tokens=1_000_000, output_tokens=0)
     cached = price_usd("claude-sonnet-5-5", input_tokens=0, output_tokens=0, cache_read=1_000_000)
     assert plain == pytest.approx(2.0) and cached == pytest.approx(0.2)
-    assert price_usd("mystery", input_tokens=0, output_tokens=1_000_000) == pytest.approx(20.0)
+    assert price_usd("mystery", input_tokens=0, output_tokens=1_000_000) == pytest.approx(40.0)
+
+
+def test_fable_5_2_is_priced_at_its_own_rate_not_the_cheaper_unknown_fallback():
+    # Regression: before it was listed, Fable 5.2 fell back to Opus 5.5's $4/$20 and
+    # the ledger counted it at half its real cost.
+    assert price_usd("claude-fable-5-2", input_tokens=1_000_000, output_tokens=0) == pytest.approx(8.0)
+    assert price_usd("claude-fable-5-2", input_tokens=0, output_tokens=1_000_000) == pytest.approx(40.0)
+
+
+def test_an_unknown_model_never_costs_less_than_any_known_model():
+    for model, (price_in, price_out) in PRICES_PER_MTOK.items():
+        assert UNKNOWN_MODEL_PRICE[0] >= price_in and UNKNOWN_MODEL_PRICE[1] >= price_out, model
 
 
 def test_ledger_totals_persist_across_instances_and_split_by_game(tmp_path):
