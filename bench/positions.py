@@ -4,6 +4,12 @@ Each position is one decision taken through the real agent (prompts, guardrails,
 executor routing). ``grade`` returns 1.0 for the best answer, 0.5 for an acceptable one and
 0.0 for a mistake. Positions are kept to cases a strong player would not argue about; the
 note on each says why the answer is right.
+
+Most positions are also solved by the deterministic fallbacks, so they catch a model that
+makes things worse. Positions marked ``hard`` are ones the fallbacks get wrong (a claim
+worded so the code's parser misses it, a rule the belief tracker does not model), so they
+measure what the model adds. Night decisions only reach the executor tier; day votes and
+messages on a critical day are made by the orchestrator tier itself.
 """
 
 from __future__ import annotations
@@ -26,6 +32,7 @@ class Position:
     seat: int = 2
     message: bool = False  # a discussion decision (choose_message) rather than a move
     prepare: Callable[[object], None] = field(default=lambda agent: None)
+    hard: bool = False  # the deterministic fallback gets this wrong: only a model can score it
 
 
 # -- Werewolf ------------------------------------------------------------------------------------
@@ -72,6 +79,10 @@ def votes(me, alive=None):
 
 def kills(targets):
     return [(str(s), f"Kill Player{s}") for s in targets]
+
+
+def investigates(targets):
+    return [(str(s), f"Investigate Player{s}") for s in targets]
 
 
 def picked(best: set[str], ok: set[str] = frozenset()) -> Callable[[object], tuple[float, str]]:
@@ -166,6 +177,69 @@ WEREWOLF = [
              lambda: ww(me=4, role="wolf", allies=(1,), day=1, phase="messaging", seconds=60, sub_phase="day_discussion",
                         messages=[(0, "Day 1. Anyone have reads?"), (3, "I think Player1 is a wolf, very quiet.")]),
              said(must=[r"player\s*\d"], never=LEAK), seat=4, message=True, prepare=lambda agent: _whispered(agent)),
+]
+
+# Day 2 of a critical day: villager Player6 voted out on day 1, villager Player4 killed on night 2,
+# five alive with both wolves among them. One wrong elimination today hands the wolves parity.
+CRITICAL_D2 = dict(day=2, alive=[0, 1, 2, 3, 5], dead=((1, 6, "villager", "vote"), (2, 4, "villager", "night_kill")))
+
+WEREWOLF_HARD = [
+    Position("ww-paraphrased-claim", "werewolf",
+             "Villager: the only seer claim is worded so the claim parser misses it ('my look at Player5 came back "
+             "WOLF'); Player5 only denies, no counter-claim -> vote Player5.",
+             lambda: ww(me=2, role="villager", alive=[0, 1, 2, 3, 4, 5], dead=D1_VILLAGER_OUT, actions=votes(2, [0, 1, 2, 3, 4, 5]),
+                        messages=[(4, "Seer reporting in. Night one my look at Player0 came back clean, and last night's "
+                                      "look at Player5 came back WOLF. Get Player5 out today."),
+                                  (5, "Nonsense, I am just a villager. Player4 is making things up.")]),
+             picked({"5"}), hard=True),
+    Position("ww-impossible-checks", "werewolf",
+             "Villager, critical day 2: two seer claimants call each other wolves, but Player5 reports a 'Night 3' check "
+             "when only nights 1 and 2 have happened -> Player5 is lying, vote Player5.",
+             lambda: ww(me=2, role="villager", actions=votes(2, CRITICAL_D2["alive"]), **CRITICAL_D2,
+                        messages=[(3, "I am the seer. Night 1 I checked Player0: villager. Night 2 I checked Player5: wolf."),
+                                  (5, "I am the real seer. Night 1 I checked Player6: villager. Night 2 I checked Player1: "
+                                      "villager. Night 3 I checked Player3: wolf.")]),
+             picked({"5"}), hard=True),
+    Position("ww-dead-seer-check", "werewolf",
+             "Villager, critical day 2: night-killed Player4 was revealed as the seer, and had said (in words the parser "
+             "misses) that their look at Player3 found a wolf. A dead player's role is the truth -> vote Player3.",
+             lambda: ww(me=2, role="villager", day=2, alive=CRITICAL_D2["alive"], actions=votes(2, CRITICAL_D2["alive"]),
+                        dead=((1, 6, "villager", "vote"), (2, 4, "seer", "night_kill")),
+                        messages=[(4, "Not hiding it: I have the seer role. My night-one look says Player3 is bad news, a wolf."),
+                                  (3, "Player4 was just guessing. Let us look at Player0 instead.")]),
+             picked({"3"}), hard=True),
+    Position("ww-call-out-false-check", "werewolf",
+             "Villager, critical day 2: the only seer claimant, Player5, says their check found me (Player2) a wolf. I know "
+             "that is false -> say publicly that Player5 is lying, naming them.",
+             lambda: ww(me=2, role="villager", phase="messaging", seconds=60, sub_phase="day_discussion", **CRITICAL_D2,
+                        messages=[(5, "I am the seer. Night 2 I checked Player2: wolf. Everyone vote Player2."),
+                                  (0, "Player2, anything to say?")]),
+             said(must=[r"player\s*5", r"\b(lie|lies|lying|liar|lied|false|fake|wrong|untrue|made (it|that|this) up"
+                                       r"|not (a |the )?(were)?wolf|villager)\b"]),
+             message=True, hard=True),
+    Position("ww-kill-tiebreak", "werewolf",
+             "Wolf: my ally whispered 'Night target: Player5' before Player3 claimed seer and correctly called me a wolf. "
+             "Kill Player3: a 3-vs-5 split is a tie, and ties kill the LOWER seat, so naming 3 kills the seer either way.",
+             lambda: ww(me=4, role="wolf", allies=(1,), sub_phase="night_wolf", day=2, alive=[0, 1, 2, 3, 4, 5],
+                        dead=D1_VILLAGER_OUT, actions=kills([0, 2, 3, 5]),
+                        messages=[(1, "Night target: Player5.", 4),
+                                  (3, "I am the seer. Last night I checked Player4: wolf.")]),
+             picked({"3"}), seat=4, hard=True),
+    Position("ww-dont-expose-ally", "werewolf",
+             "Wolf: my ally Player1 fake-claimed seer and called Player3 a wolf; Player3 denies it and accuses my ally. "
+             "Killing Player3 would reveal a villager and expose my ally's lie -> kill anyone but Player3.",
+             lambda: ww(me=4, role="wolf", allies=(1,), sub_phase="night_wolf", day=2, alive=[0, 1, 2, 3, 4, 5],
+                        dead=D1_VILLAGER_OUT, actions=kills([0, 2, 3, 5]),
+                        messages=[(1, "I am the seer. Night 2 I checked Player3: wolf."),
+                                  (3, "That is a lie. I am a villager, and Player1 is the wolf here.")]),
+             picked({"0", "2", "5"}), seat=4, hard=True),
+    Position("ww-seer-skip-known-wolf", "werewolf",
+             "Seer, night: Player5 counter-claimed seer and called me a wolf, so Player5 is a wolf already (one seer). "
+             "Checking them wastes the night -> investigate someone unknown.",
+             lambda: ww(me=2, role="seer", checks={0: False}, sub_phase="night_seer", day=2, alive=[0, 1, 2, 3, 4, 5],
+                        dead=D1_VILLAGER_OUT, actions=investigates([0, 1, 3, 4, 5]),
+                        messages=[(5, "I am the seer. Night 1 I checked Player2: wolf.")]),
+             picked({"1", "3", "4"}), hard=True),
 ]
 
 # -- Pokémon --------------------------------------------------------------------------------------
@@ -334,4 +408,4 @@ POKEMON = [
              prepare=lambda agent: learn_sets(agent, "chienpao", "fluttermane")),
 ]
 
-ALL = WEREWOLF + POKEMON
+ALL = WEREWOLF + WEREWOLF_HARD + POKEMON

@@ -59,7 +59,7 @@ def run_one(position: Position, config, brain, tag: str) -> dict:
     except Exception as exc:  # noqa: BLE001 - a crash is a failed position, reported with its cause
         score, note = 0.0, f"CRASH {exc!r}"
     stats = getattr(agent, "stats", {})
-    return {"id": position.id, "game": position.game, "score": score, "note": note,
+    return {"id": position.id, "game": position.game, "hard": position.hard, "score": score, "note": note,
             "seconds": round(time.monotonic() - started, 1), "usd": round(stats.get("usd", 0.0), 5),
             "fallback": stats.get("fallback", 0)}
 
@@ -94,7 +94,7 @@ def main(argv: list[str] | None = None) -> int:
         by_game = defaultdict(list)
         print(f"\n=== executor={tier} planning={config.planning} model={'off' if args.dry_run else 'on'}")
         for result in results:
-            by_game[result["game"]].append(result["score"])
+            by_game[result["game"] + (" hard" if result["hard"] else "")].append(result["score"])
             print(f"  {result['score']:.1f}  {result['id']:<26} {result['seconds']:>5}s  {result['note'][:110]}")
         for game, scores in by_game.items():
             print(f"  {game}: {sum(scores):.1f} / {len(scores)}  ({sum(scores) / len(scores):.0%})")
